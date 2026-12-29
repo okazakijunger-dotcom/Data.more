@@ -1,0 +1,14 @@
+partdown 3
+part "Luneta de latão (Império, 1804–1815)" {
+  material "PLA"
+  color "#d9ab3a"
+  made by print(walls: 4, infill: 40, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // Maciça, com uma faixa plana embaixo para não rolar
+  sketch profile on xz { half = polygon([[0, 0], [2.3 mm, 0], [2.3 mm, 9 mm], [2.8 mm, 9 mm], [2.8 mm, 17 mm], [3.4 mm, 17 mm], [3.4 mm, 28 mm], [3.9 mm, 28 mm], [3.9 mm, 31 mm], [0, 31 mm]], corner: 0.2 mm) }
+  tubes = revolve(profile, axis: y)
+  flat = cut(below: yz(-2.6 mm))
+  frame lying = place(origin: [-2.6 mm, 0, 15 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

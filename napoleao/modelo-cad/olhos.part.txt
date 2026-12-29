@@ -1,0 +1,13 @@
+partdown 3
+part "Olhos de Napoleão" {
+  material "PLA"
+  color "#33424f"
+  made by print(walls: 3, infill: 15, layer: 0.12 mm, multicolor: true, piece: "napoleao")
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // Dois pontos escuros
+  eyes = sculpt([
+    ball([3.9 mm, -10.5 mm, 119.2 mm], d: [2.6 mm, 2.4 mm, 2.3 mm], pair: true)
+  ], blend: 1 mm, detail: 0.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

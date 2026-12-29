@@ -1,0 +1,19 @@
+partdown 3
+part "Cocarda tricolor (Império, 1804–1815)" {
+  material "PLA"
+  color "#f4f1ea"
+  made by print(walls: 3, infill: 15, layer: 0.12 mm, multicolor: true, piece: "napoleao")
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // Três discos em degraus, com presilha preta por baixo
+  frame spot = place(origin: [10.5 mm, -12.6 mm, 134 mm], z: [0.42, -0.9, 0.05], x: [1, 0, 0])
+  sketch red_plan on spot { disc = circle(d: 7.4 mm) }
+  red = extrude(red_plan, 2.6 mm)
+  sketch white_plan on spot { disc = circle(d: 5.2 mm) }
+  white = extrude(white_plan, 3.1 mm)
+  sketch blue_plan on spot { disc = circle(d: 2.8 mm) }
+  blue = extrude(blue_plan, 3.6 mm)
+  color red "#b3202c"
+  color blue "#23408e"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

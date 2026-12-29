@@ -1,0 +1,20 @@
+{
+ "title": "Try it", "show": "world", "format": "4.162", "physics": 8, "result": "simulated", "place": "desk",
+ "design": {"at": [0, 0, "18.5 mm"]},
+ "props": {
+  "prato": {"shapes": [{"cylinder": ["base.xsize + 26 mm", "14 mm"], "at": [0, 0, "11 mm"], "color": "#5a3420"}, {"cylinder": ["170 mm", "4 mm"], "at": [0, 0, "2 mm"], "color": "#3a2114"}], "material": "Oak", "fixed": true},
+  "mug": {"model": "mug", "at": ["-175 mm", "175 mm", 0]},
+  "book": {"model": "book", "at": ["290 mm", "100 mm", 0], "turn": [0, 0, "12 deg"]}
+ },
+ "camera": {"from": ["-20 deg", "11 deg"], "at": [0, 0, "92 mm"], "span": "400 mm"},
+ "scenes": [{
+  "title": "Ver de perto", "duration": "17 s", "expect": ["design on prato", "design stays upright"], "inputs": ["all.zmax <= 210 mm", "base.ysize <= 230 mm"],
+  "steps": [
+   {"t": "0.5 s", "for": "3 s", "carry": "design", "to": [0, 0, "18.6 mm"], "turn": [0, 0, "120 deg"], "lift": 0, "hand": false, "hold": "0.1 s", "button": "Dar a volta"},
+   {"t": "3.5 s", "for": "3 s", "carry": "design", "to": [0, 0, "18.6 mm"], "turn": [0, 0, "240 deg"], "lift": 0, "hand": false, "hold": "0.1 s"},
+   {"t": "6.5 s", "for": "3 s", "carry": "design", "to": [0, 0, "18.6 mm"], "turn": [0, 0, "360 deg"], "lift": 0, "hand": false},
+   {"t": "10.5 s", "for": "2 s", "camera": {"from": ["-8 deg", "6 deg"], "at": ["(pele.xmin + pele.xmax) / 2", "(pele.ymin + pele.ymax) / 2", "bicorne.zmax - 22 mm"], "span": "140 mm"}, "button": "Ver Napoleão"},
+   {"t": "14 s", "for": "2 s", "camera": {"from": ["24 deg", "30 deg"], "at": ["(mapa.xmin + mapa.xmax) / 2", "(mapa.ymin + mapa.ymax) / 2", "mapa.zmax + 12 mm"], "span": "150 mm"}, "button": "Ver a mesa do mapa"}
+  ]
+ }]
+}

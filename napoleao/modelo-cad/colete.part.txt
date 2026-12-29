@@ -1,0 +1,33 @@
+partdown 3
+part "Colete branco (Império, 1804–1815)" {
+  material "PLA"
+  color "#f4efe2"
+  made by print(walls: 3, infill: 15, layer: 0.12 mm, multicolor: true, piece: "napoleao")
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // Fechado na frente, com a abertura por onde entra a mão
+  waistcoat = sculpt([
+    limb([[0, 0.5 mm, 101 mm], [0, 0, 92 mm], [0, -1 mm, 80 mm], [0, -1.2 mm, 70 mm], [0, -0.4 mm, 60 mm]], d: [[24 mm, 15 mm, 12 mm], [30 mm, 20 mm, 14 mm], [29 mm, 23 mm, 14 mm], [30 mm, 24 mm, 14 mm], [29 mm, 22 mm, 12 mm]]),
+    limb([[0, -9.4 mm, 95 mm], [0.8 mm, -12.2 mm, 89.5 mm], [1.4 mm, -13.6 mm, 84.4 mm], [1.2 mm, -12.8 mm, 80.4 mm], [0.8 mm, -11.4 mm, 77 mm]], d: [[4 mm, 4 mm, 5 mm], [6.4 mm, 6 mm, 6 mm], [8 mm, 6.8 mm, 7 mm], [6.4 mm, 5.2 mm, 5 mm], [3.6 mm, 3 mm, 3 mm]], blend: 5 mm),
+    cut(slab(rect(200 mm, 200 mm), 100 mm, on: xy, at: [0, 0, 11 mm]), blend: 0.8 mm),
+    cut(slab(rect(200 mm, 200 mm), 100 mm, on: xy, at: [0, 0, 149.5 mm]), blend: 0.8 mm),
+    cut(slab(polygon([[-3.4 mm, 50 mm], [3.4 mm, 50 mm], [0, 63.5 mm]]), 14 mm, on: xz, at: [0, -14 mm, 0]), blend: 1 mm),
+    raise(limb([[0, -10.4 mm, 99 mm], [0, -10.4 mm, 93 mm], [0, -13 mm, 78 mm], [0, -13.4 mm, 64 mm]], d: 1.2 mm), by: -0.6 mm, blend: 0.9 mm),
+    raise(limb([[3 mm, -13 mm, 72 mm], [9 mm, -11.6 mm, 71 mm], [12 mm, -9.4 mm, 71 mm]], d: 1.2 mm), by: -0.6 mm, blend: 0.9 mm),
+    cut(ball([-7.2 mm, -10.77 mm, 93.8 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([-8.6 mm, -10.24 mm, 88.4 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([-12.2 mm, -9.96 mm, 75 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([7.2 mm, -10.77 mm, 93.5 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([11 mm, -10.94 mm, 82 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([12.2 mm, -9.96 mm, 75 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([-1.6 mm, -13.1 mm, 72.6 mm], d: 2.16 mm), blend: 0.1 mm),
+    cut(ball([-1.6 mm, -12.7 mm, 67 mm], d: 2.16 mm), blend: 0.1 mm),
+    cut(group([
+      limb([[0, 0.6 mm, 99 mm], [0, 0.2 mm, 105.2 mm]], d: [[14.1 mm, 14.1 mm, 7 mm], [13.7 mm, 13.7 mm, 5 mm]]),
+      limb([[6.2 mm, 0.2 mm, 104 mm], [5.73 mm, 2.57 mm, 104 mm], [4.38 mm, 4.58 mm, 104 mm], [2.37 mm, 5.93 mm, 104 mm], [0, 6.4 mm, 104 mm], [-2.37 mm, 5.93 mm, 104 mm], [-4.38 mm, 4.58 mm, 104 mm], [-5.73 mm, 2.57 mm, 104 mm], [-6.2 mm, 0.2 mm, 104 mm], [-5.73 mm, -2.17 mm, 104 mm], [-4.38 mm, -4.18 mm, 104 mm], [-2.37 mm, -5.53 mm, 104 mm], [0, -6 mm, 104 mm], [2.37 mm, -5.53 mm, 104 mm], [4.38 mm, -4.18 mm, 104 mm], [5.73 mm, -2.17 mm, 104 mm], [6.2 mm, 0.2 mm, 104 mm]], d: [[2.7 mm, 2.7 mm, 4.1 mm]], blend: 1 mm)
+    ], blend: 1 mm), blend: 0.1 mm)
+  ], blend: 4 mm, detail: 0.45 mm)
+  // Encaixes das peças vizinhas, para nada se sobrepor
+  for_pele = cut(import: "pele.part")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

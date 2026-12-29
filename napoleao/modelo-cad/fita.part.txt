@@ -1,0 +1,43 @@
+partdown 3
+part "Fita da Legião de Honra (Império, 1804–1815)" {
+  material "PLA"
+  color "#c8102e"
+  made by print(walls: 3, infill: 15, layer: 0.12 mm, multicolor: true, piece: "napoleao")
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // Faixa vermelha que cruza o colete
+  ribbon = sculpt([
+    limb([[0, 0.5 mm, 101 mm], [0, 0, 92 mm], [0, -1 mm, 80 mm], [0, -1.2 mm, 70 mm], [0, -0.4 mm, 60 mm]], d: [[25.4 mm, 16.4 mm, 12 mm], [31.4 mm, 21.4 mm, 14 mm], [30.4 mm, 24.4 mm, 14 mm], [31.4 mm, 25.4 mm, 14 mm], [30.4 mm, 23.4 mm, 12 mm]]),
+    cut(slab(rect(200 mm, 200 mm), 100 mm, on: xy, at: [0, 0, 16.4 mm]), blend: 0.8 mm),
+    cut(ball([-7.2 mm, -10.77 mm, 93.8 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([-8.6 mm, -10.24 mm, 88.4 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([-12.2 mm, -9.96 mm, 75 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([7.2 mm, -10.77 mm, 93.5 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([11 mm, -10.94 mm, 82 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([12.2 mm, -9.96 mm, 75 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([-1.6 mm, -13.1 mm, 72.6 mm], d: 2.16 mm), blend: 0.1 mm),
+    cut(ball([-1.6 mm, -12.7 mm, 67 mm], d: 2.16 mm), blend: 0.1 mm),
+    cut(group([
+      limb([[0, 0.5 mm, 101 mm], [0, 0, 92 mm], [0, -1 mm, 80 mm], [0, -1.2 mm, 70 mm], [0, -0.4 mm, 60 mm]], d: [[28.84 mm, 19.84 mm, 12 mm], [34.84 mm, 24.84 mm, 14 mm], [33.84 mm, 27.84 mm, 14 mm], [34.84 mm, 28.84 mm, 14 mm], [33.84 mm, 26.84 mm, 12 mm]]),
+      cut(slab(rect(200 mm, 200 mm), 100 mm, on: xy, at: [0, 0, 5.2 mm]), blend: 0.8 mm),
+      cut(slab(path([-2.88 mm, 112 mm], line([-2.88 mm, 96 mm]), spline([[-5.38 mm, 86 mm], [-9.38 mm, 74 mm], [-14.88 mm, 62 mm], [-18.88 mm, 50 mm]]), line([18.88 mm, 50 mm]), spline([[14.88 mm, 62 mm], [9.38 mm, 74 mm], [5.38 mm, 86 mm], [2.88 mm, 96 mm]]), line([2.88 mm, 112 mm])), 30 mm, on: xz, at: [0, -17 mm, 0]), blend: 0.4 mm),
+      keep(slab(path([-4.82 mm, 112 mm], line([-4.82 mm, 96 mm]), spline([[-7.32 mm, 86 mm], [-11.32 mm, 74 mm], [-16.82 mm, 62 mm], [-20.82 mm, 50 mm]]), line([20.82 mm, 50 mm]), spline([[16.82 mm, 62 mm], [11.32 mm, 74 mm], [7.32 mm, 86 mm], [4.82 mm, 96 mm]]), line([4.82 mm, 112 mm])), 30 mm, on: xz, at: [0, -17 mm, 0]), blend: 0.4 mm),
+      cut(slab(rect(200 mm, 200 mm), 100 mm, on: xy, at: [0, 0, 147 mm]), blend: 0.8 mm),
+      cut(slab(circle(d: 14.6 mm), 30 mm, on: xy, at: [0, 0.8 mm, 110.4 mm]), blend: 0.1 mm),
+      group([
+      limb([[8.3 mm, 0.8 mm, 101.6 mm], [7.67 mm, 4.05 mm, 101.6 mm], [5.87 mm, 6.81 mm, 101.6 mm], [3.18 mm, 8.65 mm, 101.6 mm], [0, 9.3 mm, 101.6 mm], [-3.18 mm, 8.65 mm, 101.6 mm], [-5.87 mm, 6.81 mm, 101.6 mm], [-7.67 mm, 4.05 mm, 101.6 mm], [-8.3 mm, 0.8 mm, 101.6 mm], [-7.67 mm, -2.45 mm, 101.6 mm], [-5.87 mm, -5.21 mm, 101.6 mm], [-3.18 mm, -7.05 mm, 101.6 mm], [0, -7.7 mm, 101.6 mm], [3.18 mm, -7.05 mm, 101.6 mm], [5.87 mm, -5.21 mm, 101.6 mm], [7.67 mm, -2.45 mm, 101.6 mm], [8.3 mm, 0.8 mm, 101.6 mm]], d: [[3.04 mm, 3.04 mm, 6.64 mm]]),
+      cut(slab(polygon([[-2.6 mm, 110 mm], [2.6 mm, 110 mm], [0.8 mm, 97 mm], [-0.8 mm, 97 mm]]), 20 mm, on: xz, at: [0, -10 mm, 0]), blend: 0.6 mm)
+    ], blend: 4 mm),
+      group([
+      limb([[-14.74 mm, -12.5 mm, 81.22 mm], [-14.1 mm, -13.25 mm, 81.41 mm]], d: 10.64 mm, blend: 0.4 mm)
+    ], blend: 4 mm),
+      group([
+      limb([[33.15 mm, -3.97 mm, 68.57 mm], [33.55 mm, -4.52 mm, 67.84 mm]], d: 10.64 mm, blend: 0.4 mm)
+    ], blend: 4 mm)
+    ], blend: 1 mm), blend: 0.1 mm),
+    keep(slab(stroke([[3 mm, 76.8 mm], [11.6 mm, 67.7 mm]], width: 5 mm), 40 mm, on: xz, at: [0, -20 mm, 0]), blend: 0.3 mm)
+  ], blend: 1 mm, detail: 0.35 mm)
+  // Encaixes das peças vizinhas, para nada se sobrepor
+  for_colete = cut(import: "colete.part")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

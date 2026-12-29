@@ -1,0 +1,30 @@
+partdown 3
+part "Culote branco (Império, 1804–1815)" {
+  material "PLA"
+  color "#f7f3e8"
+  made by print(walls: 3, infill: 15, layer: 0.12 mm, multicolor: true, piece: "napoleao")
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // Justo na perna e enfiado nas botas
+  breeches = sculpt([
+    limb([[0, 0.5 mm, 101 mm], [0, 0, 92 mm], [0, -1 mm, 80 mm], [0, -1.2 mm, 70 mm], [0, -0.4 mm, 60 mm]], d: [[23 mm, 14 mm, 12 mm], [29 mm, 19 mm, 14 mm], [28 mm, 22 mm, 14 mm], [29 mm, 23 mm, 14 mm], [28 mm, 21 mm, 12 mm]]),
+    ball([0, 0, 58 mm], d: [28 mm, 21 mm, 18 mm]),
+    limb([[6.4 mm, 0, 60 mm], [8.4 mm, -1 mm, 46 mm], [9 mm, -0.2 mm, 37 mm], [9 mm, 0.6 mm, 28 mm]], d: [18.5 mm, 16.4 mm, 13.4 mm, 12 mm], pair: true),
+    cut(slab(rect(200 mm, 200 mm), 100 mm, on: xy, at: [0, 0, 114.2 mm]), blend: 0.8 mm),
+    cut(ball([-7.2 mm, -10.77 mm, 93.8 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([-8.6 mm, -10.24 mm, 88.4 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([-12.2 mm, -9.96 mm, 75 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([7.2 mm, -10.77 mm, 93.5 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([11 mm, -10.94 mm, 82 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([12.2 mm, -9.96 mm, 75 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([-1.6 mm, -13.1 mm, 72.6 mm], d: 2.16 mm), blend: 0.1 mm),
+    cut(ball([-1.6 mm, -12.7 mm, 67 mm], d: 2.16 mm), blend: 0.1 mm),
+    raise(limb([[2 mm, -9.6 mm, 55 mm], [9 mm, -10 mm, 52 mm]], d: 1.6 mm, pair: true), by: -0.6 mm, blend: 1.4 mm),
+    raise(limb([[4 mm, -9 mm, 49 mm], [13 mm, -8 mm, 46 mm]], d: 1.6 mm, pair: true), by: -0.6 mm, blend: 1.4 mm),
+    raise(limb([[5 mm, -8 mm, 42 mm], [13 mm, -7.6 mm, 40 mm]], d: 1.6 mm, pair: true), by: -0.6 mm, blend: 1.4 mm)
+  ], blend: 3 mm, detail: 0.5 mm)
+  // Encaixes das peças vizinhas, para nada se sobrepor
+  for_colete = cut(import: "colete.part")
+  for_botas = cut(import: "botas.part")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

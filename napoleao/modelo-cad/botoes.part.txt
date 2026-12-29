@@ -1,0 +1,20 @@
+partdown 3
+part "Botões dourados (Império, 1804–1815)" {
+  material "PLA"
+  color "#d9ab3a"
+  made by print(walls: 3, infill: 15, layer: 0.12 mm, multicolor: true, piece: "napoleao")
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // Botões lisos
+  buttons = sculpt([
+    ball([-7.2 mm, -10.77 mm, 93.8 mm], d: 2.4 mm),
+    ball([-8.6 mm, -10.24 mm, 88.4 mm], d: 2.4 mm),
+    ball([-12.2 mm, -9.96 mm, 75 mm], d: 2.4 mm),
+    ball([7.2 mm, -10.77 mm, 93.5 mm], d: 2.4 mm),
+    ball([11 mm, -10.94 mm, 82 mm], d: 2.4 mm),
+    ball([12.2 mm, -9.96 mm, 75 mm], d: 2.4 mm),
+    ball([-1.6 mm, -13.1 mm, 72.6 mm], d: 2 mm),
+    ball([-1.6 mm, -12.7 mm, 67 mm], d: 2 mm)
+  ], blend: 0.3 mm, detail: 0.22 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Estandarte tricolor liso (Império, 1804–1815)" {
+  material "PLA"
+  color "#23408e"
+  made by print(walls: 4, infill: 40, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // Bainha do pano em volta da haste
+  sketch sleeve_plan on xy(78 mm) { sleeve = circle(d: 8.6 mm) }
+  sleeve = extrude(sleeve_plan, 48 mm)
+  sketch blue_plan on xy(78 mm) { band = path([3.21 mm, -1.05 mm], spline([[6.25 mm, -0.18 mm], [9.18 mm, 1.26 mm], [11.98 mm, 2.96 mm], [14.67 mm, 4.53 mm], [16.78 mm, 4.91 mm], [19.29 mm, 4.55 mm]]), line([19.91 mm, 7.07 mm]), spline([[16.88 mm, 7.51 mm], [13.46 mm, 6.83 mm], [10.62 mm, 5.17 mm], [7.89 mm, 3.52 mm], [5.28 mm, 2.23 mm], [2.79 mm, 1.51 mm]])) }
+  blue = extrude(blue_plan, 48 mm)
+  color blue "#23408e"
+  sketch white_plan on xy(78 mm) { band = path([19.29 mm, 4.55 mm], spline([[21.9 mm, 3.67 mm], [24.6 mm, 2.38 mm], [27.37 mm, 0.87 mm], [30.21 mm, -0.67 mm], [33.13 mm, -2 mm], [36.13 mm, -2.92 mm]]), line([36.67 mm, -0.38 mm]), spline([[34.07 mm, 0.42 mm], [31.39 mm, 1.65 mm], [28.63 mm, 3.14 mm], [25.8 mm, 4.69 mm], [22.9 mm, 6.07 mm], [19.91 mm, 7.07 mm]])) }
+  white = extrude(white_plan, 48 mm)
+  color white "#f4f1ea"
+  sketch red_plan on xy(78 mm) { band = path([36.13 mm, -2.92 mm], spline([[39.16 mm, -3.25 mm], [42.21 mm, -2.92 mm], [45.21 mm, -1.95 mm], [48.12 mm, -0.46 mm], [50.97 mm, 1.36 mm], [53.75 mm, 3.32 mm]]), line([52.25 mm, 5.44 mm]), spline([[49.5 mm, 3.5 mm], [46.81 mm, 1.78 mm], [44.19 mm, 0.45 mm], [41.65 mm, -0.38 mm], [39.17 mm, -0.65 mm], [36.67 mm, -0.38 mm]])) }
+  red = extrude(red_plan, 48 mm)
+  color red "#b3202c"
+  staff_hole = hole(sleeve.top, at: [0, 0], d: 5.25 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

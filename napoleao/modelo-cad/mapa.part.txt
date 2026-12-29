@@ -1,0 +1,33 @@
+partdown 3
+part "Mapa da Europa, simplificado (Império, 1804–1815)" {
+  material "PLA"
+  color "#a9c4c9"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // rough: contornos de memória e muito simplificados, sem nomes nem fronteiras
+  sketch sheet_plan on xy { sheet = rect(62 mm, 44 mm, corner: 0.8 mm) }
+  sheet = extrude(sheet_plan, 1.2 mm)
+  sketch land_plan on xy(1.2 mm) {
+    main = polygon([[-21.28 mm, -19.76 mm], [-24.64 mm, -18.14 mm], [-25.2 mm, -14.9 mm], [-24.64 mm, -8.42 mm], [-23.52 mm, -7.29 mm], [-16.8 mm, -7.78 mm], [-15.9 mm, -5.18 mm], [-17.36 mm, -1.46 mm], [-19.82 mm, 0], [-16.58 mm, 0.97 mm], [-16.35 mm, 2.43 mm], [-14.34 mm, 2.27 mm], [-12.77 mm, 3.89 mm], [-10.64 mm, 5.51 mm], [-8.96 mm, 8.1 mm], [-5.04 mm, 9.07 mm], [-5.38 mm, 11.83 mm], [-5.15 mm, 14.26 mm], [-2.8 mm, 15.23 mm], [-3.02 mm, 12.64 mm], [-2.24 mm, 9.88 mm], [1.12 mm, 9.4 mm], [6.16 mm, 10.53 mm], [8.96 mm, 11.5 mm], [9.52 mm, 14.74 mm], [12.32 mm, 14.58 mm], [11.98 mm, 17.82 mm], [17.92 mm, 18.47 mm], [17.92 mm, 19.76 mm], [11.2 mm, 19.44 mm], [9.52 mm, 21.55 mm], [10.08 mm, 27.22 mm], [39.2 mm, 27.22 mm], [39.2 mm, -1.94 mm], [29.12 mm, -1.94 mm], [24.64 mm, -3.08 mm], [26.1 mm, -4.86 mm], [23.52 mm, -5.83 mm], [22.4 mm, -3.56 mm], [19.6 mm, -3.56 mm], [17.36 mm, -6.8 mm], [16.8 mm, -10.04 mm], [17.47 mm, -11.18 mm], [15.12 mm, -11.99 mm], [12.32 mm, -11.99 mm], [10.98 mm, -12.8 mm], [12.32 mm, -16.52 mm], [11.2 mm, -18.95 mm], [9.52 mm, -18.14 mm], [8.96 mm, -15.55 mm], [7.28 mm, -12.47 mm], [7.06 mm, -10.04 mm], [3.36 mm, -7.61 mm], [0.9 mm, -5.18 mm], [-0.78 mm, -4.54 mm], [-0.67 mm, -6.48 mm], [1.12 mm, -9.23 mm], [3.36 mm, -10.37 mm], [6.05 mm, -12.96 mm], [4.37 mm, -12.96 mm], [4.48 mm, -14.9 mm], [3.25 mm, -16.36 mm], [2.8 mm, -13.28 mm], [0, -11.34 mm], [-2.8 mm, -8.42 mm], [-4.7 mm, -6.16 mm], [-6.72 mm, -7.45 mm], [-9.52 mm, -7.78 mm], [-11.09 mm, -8.59 mm], [-11.2 mm, -10.37 mm], [-14.22 mm, -12.47 mm], [-14.56 mm, -15.39 mm], [-16.8 mm, -18.47 mm], [-19.6 mm, -18.63 mm]])
+    north = polygon([[-8.96 mm, 17.5 mm], [-8.96 mm, 22.36 mm], [-4.48 mm, 27.22 mm], [5.04 mm, 27.22 mm], [4.7 mm, 20.74 mm], [6.5 mm, 18.79 mm], [3.92 mm, 15.07 mm], [3.36 mm, 12.64 mm], [0, 11.83 mm], [-1.68 mm, 17.17 mm], [-5.6 mm, 15.88 mm]])
+    west_isle = polygon([[-20.72 mm, 3.08 mm], [-17.92 mm, 5.18 mm], [-20.16 mm, 5.83 mm], [-19.49 mm, 8.1 mm], [-17.92 mm, 9.4 mm], [-20.16 mm, 11.02 mm], [-21.06 mm, 14.26 mm], [-20.16 mm, 16.85 mm], [-17.92 mm, 16.52 mm], [-16.8 mm, 14.9 mm], [-17.92 mm, 12.64 mm], [-16.24 mm, 11.02 mm], [-14.34 mm, 7.78 mm], [-12.66 mm, 6.97 mm], [-13.44 mm, 4.86 mm], [-18.48 mm, 3.56 mm]])
+    far_isle = polygon([[-25.76 mm, 6.16 mm], [-21.73 mm, 6.64 mm], [-21.5 mm, 10.21 mm], [-23.52 mm, 11.5 mm], [-25.76 mm, 9.4 mm]])
+    isle_a = polygon([[-0.67 mm, -16.52 mm], [2.69 mm, -16.36 mm], [2.24 mm, -18.63 mm]])
+    isle_b = polygon([[-5.26 mm, -11.66 mm], [-3.58 mm, -11.66 mm], [-3.7 mm, -14.74 mm], [-5.15 mm, -14.9 mm]])
+    isle_c = polygon([[-4.93 mm, -9.23 mm], [-3.92 mm, -8.42 mm], [-3.81 mm, -10.69 mm]])
+    east = polygon([[15.23 mm, -13.93 mm], [18.59 mm, -12.31 mm], [20.16 mm, -11.18 mm], [22.4 mm, -10.04 mm], [25.76 mm, -11.02 mm], [39.2 mm, -11.66 mm], [39.2 mm, -29.48 mm], [25.76 mm, -29.48 mm], [25.76 mm, -18.95 mm], [20.16 mm, -19.28 mm], [16.24 mm, -18.47 mm]])
+    south = polygon([[-30.24 mm, -20.74 mm], [-16.8 mm, -21.06 mm], [-11.2 mm, -18.31 mm], [-3.36 mm, -17.66 mm], [-2.24 mm, -21.38 mm], [-2.24 mm, -24.62 mm], [-2.24 mm, -29.48 mm], [-30.24 mm, -29.48 mm]])
+    window = rect(56 mm, 39 mm)
+    land = (main + north + west_isle + far_isle + isle_a + isle_b + isle_c + east + south) & window
+  }
+  land = extrude(land_plan, 0.6 mm)
+  sketch border_plan on xy(1.2 mm) { border = rect(59.6 mm, 41.8 mm) - rect(58 mm, 40.2 mm) }
+  border = extrude(border_plan, 0.4 mm)
+  // Ponta enrolada do papel
+  roll = tube(along: [[-31 mm, -22 mm, 2.4 mm], [-31 mm, 22 mm, 2.4 mm]], d: 4.8 mm)
+  color land "#e8d3a2"
+  color border "#7a4a2a"
+  color roll "#efe3c4"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

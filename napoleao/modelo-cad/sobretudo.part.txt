@@ -1,0 +1,77 @@
+partdown 3
+part "Sobretudo cinza (Império, 1804–1815)" {
+  material "PLA"
+  color "#8d9196"
+  made by print(walls: 3, infill: 15, layer: 0.12 mm, multicolor: true, piece: "napoleao")
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // Aberto na frente, com gola larga, canhões nas mangas e saia de pregas
+  greatcoat = sculpt([
+    limb([[0, 1 mm, 101 mm], [0, 1 mm, 92 mm], [0, 0.6 mm, 80 mm], [0, 1 mm, 66 mm], [0, 2 mm, 48 mm], [0, 2.6 mm, 26 mm]], d: [[31 mm, 20 mm, 12 mm], [38.5 mm, 26.5 mm, 14 mm], [38 mm, 28.6 mm, 14 mm], [41 mm, 31 mm, 14 mm], [47 mm, 36 mm, 14 mm], [55 mm, 42 mm, 14 mm]]),
+    cut(slab(path([-7 mm, 115 mm], line([-9 mm, 101 mm]), spline([[-14.6 mm, 92 mm], [-15 mm, 80 mm], [-15.4 mm, 62 mm], [-19 mm, 20 mm]]), line([19 mm, 20 mm]), spline([[15.4 mm, 62 mm], [15 mm, 80 mm], [14.6 mm, 92 mm], [9 mm, 101 mm]]), line([7 mm, 115 mm])), 34 mm, on: xz, at: [0, -22 mm, 0]), blend: 1.2 mm),
+    cut(limb([[0, 1.4 mm, 59 mm], [0, 2.2 mm, 45 mm], [0, 2.8 mm, 18 mm]], d: [[35 mm, 24 mm, 8 mm], [40 mm, 29.5 mm, 14 mm], [48 mm, 35 mm, 14 mm]]), blend: 1 mm),
+    limb([[-16.5 mm, 1 mm, 95 mm], [-27.5 mm, 2.5 mm, 77.5 mm]], d: [15.4 mm, 13.6 mm]),
+    limb([[-27.5 mm, 2.5 mm, 77.5 mm], [-17.09 mm, -9.73 mm, 80.54 mm]], d: [13.6 mm, 12.4 mm], blend: 2 mm),
+    limb([[16.5 mm, 1 mm, 95 mm], [27 mm, 4.6 mm, 80 mm]], d: [15.4 mm, 13.6 mm]),
+    limb([[27 mm, 4.6 mm, 80 mm], [31.61 mm, -1.82 mm, 71.44 mm]], d: [13.6 mm, 12.4 mm], blend: 2 mm),
+    limb([[-12.4 mm, -9.6 mm, 92 mm], [-12.6 mm, -6.4 mm, 99 mm], [-12 mm, 2 mm, 104 mm], [-7 mm, 9.4 mm, 105.6 mm], [0, 11.4 mm, 106 mm], [7 mm, 9.4 mm, 105.6 mm], [12 mm, 2 mm, 104 mm], [12.6 mm, -6.4 mm, 99 mm], [12.4 mm, -9.6 mm, 92 mm]], d: [[4 mm, 4 mm, 7 mm], [5 mm, 5 mm, 9 mm], [5.4 mm, 5.4 mm, 10.5 mm], [5.4 mm, 5.4 mm, 10.5 mm], [5.4 mm, 5.4 mm, 10.5 mm], [5.4 mm, 5.4 mm, 10.5 mm], [5.4 mm, 5.4 mm, 10.5 mm], [5 mm, 5 mm, 9 mm], [4 mm, 4 mm, 7 mm]], blend: 1.5 mm),
+    cut(slab(rect(200 mm, 200 mm), 100 mm, on: xy, at: [0, 0, -26 mm]), blend: 0.8 mm),
+    raise(limb([[-15.32 mm, -7.36 mm, 70 mm], [-17.62 mm, -8.67 mm, 50 mm], [-20.68 mm, -10.64 mm, 28 mm]], d: [2 mm, 3.2 mm, 4.4 mm]), by: -0.9 mm, blend: 2.2 mm),
+    raise(limb([[-7.49 mm, -11.05 mm, 70 mm], [-8.62 mm, -13.39 mm, 50 mm], [-10.11 mm, -16.5 mm, 28 mm]], d: [2 mm, 3.2 mm, 4.4 mm]), by: -0.7 mm, blend: 2.2 mm),
+    raise(limb([[7.49 mm, -11.05 mm, 70 mm], [8.62 mm, -13.39 mm, 50 mm], [10.11 mm, -16.5 mm, 28 mm]], d: [2 mm, 3.2 mm, 4.4 mm]), by: -0.7 mm, blend: 2.2 mm),
+    raise(limb([[15.32 mm, -7.36 mm, 70 mm], [17.62 mm, -8.67 mm, 50 mm], [20.68 mm, -10.64 mm, 28 mm]], d: [2 mm, 3.2 mm, 4.4 mm]), by: -0.9 mm, blend: 2.2 mm),
+    raise(limb([[19.41 mm, -2.14 mm, 70 mm], [22.32 mm, -2.02 mm, 50 mm], [26.2 mm, -2.38 mm, 28 mm]], d: [2 mm, 3.2 mm, 4.4 mm]), by: -0.8 mm, blend: 2.2 mm),
+    raise(limb([[19.41 mm, 4.14 mm, 70 mm], [22.32 mm, 6.02 mm, 50 mm], [26.2 mm, 7.58 mm, 28 mm]], d: [2 mm, 3.2 mm, 4.4 mm]), by: -0.9 mm, blend: 2.2 mm),
+    raise(limb([[15.32 mm, 9.36 mm, 70 mm], [17.62 mm, 12.67 mm, 50 mm], [20.68 mm, 15.84 mm, 28 mm]], d: [2 mm, 3.2 mm, 4.4 mm]), by: -1 mm, blend: 2.2 mm),
+    raise(limb([[8.13 mm, 12.88 mm, 70 mm], [9.35 mm, 17.16 mm, 50 mm], [10.98 mm, 21.42 mm, 28 mm]], d: [2 mm, 3.2 mm, 4.4 mm]), by: -1 mm, blend: 2.2 mm),
+    raise(limb([[0, 14 mm, 70 mm], [0, 18.6 mm, 50 mm], [0, 23.2 mm, 28 mm]], d: [2 mm, 3.2 mm, 4.4 mm]), by: -1.1 mm, blend: 2.2 mm),
+    raise(limb([[-8.13 mm, 12.88 mm, 70 mm], [-9.35 mm, 17.16 mm, 50 mm], [-10.98 mm, 21.42 mm, 28 mm]], d: [2 mm, 3.2 mm, 4.4 mm]), by: -1 mm, blend: 2.2 mm),
+    raise(limb([[-15.32 mm, 9.36 mm, 70 mm], [-17.62 mm, 12.67 mm, 50 mm], [-20.68 mm, 15.84 mm, 28 mm]], d: [2 mm, 3.2 mm, 4.4 mm]), by: -1 mm, blend: 2.2 mm),
+    raise(limb([[-19.41 mm, 4.14 mm, 70 mm], [-22.32 mm, 6.02 mm, 50 mm], [-26.2 mm, 7.58 mm, 28 mm]], d: [2 mm, 3.2 mm, 4.4 mm]), by: -0.9 mm, blend: 2.2 mm),
+    limb([[-20.98 mm, -5.16 mm, 79.4 mm], [-18.43 mm, -8.16 mm, 80.15 mm]], d: 13.8 mm, blend: 0.6 mm),
+    limb([[29.2 mm, 1.54 mm, 75.92 mm], [30.78 mm, -0.67 mm, 72.98 mm]], d: 13.8 mm, blend: 0.6 mm),
+    raise(limb([[-28 mm, -6 mm, 82 mm], [-25 mm, -6.4 mm, 84 mm], [-22 mm, -6 mm, 87 mm]], d: 1.6 mm), by: -0.7 mm, blend: 1.3 mm),
+    raise(limb([[-34 mm, 2 mm, 81 mm], [-31 mm, -3 mm, 82 mm], [-27 mm, -6 mm, 84 mm]], d: 1.6 mm), by: -0.7 mm, blend: 1.3 mm),
+    raise(limb([[20 mm, -6 mm, 86 mm], [25 mm, -4 mm, 84 mm], [30 mm, -1 mm, 82 mm]], d: 1.6 mm), by: -0.7 mm, blend: 1.3 mm),
+    raise(limb([[21 mm, -5 mm, 80 mm], [26 mm, -4 mm, 79 mm], [31 mm, 0, 78 mm]], d: 1.6 mm), by: -0.7 mm, blend: 1.3 mm),
+    raise(limb([[0, 15.4 mm, 98 mm], [0, 15.8 mm, 80 mm], [0, 18 mm, 60 mm]], d: 1.4 mm), by: -0.6 mm, blend: 1.2 mm),
+    cut(limb([[0, 0.5 mm, 101 mm], [0, 0, 92 mm], [0, -1 mm, 80 mm], [0, -1.2 mm, 70 mm], [0, -0.4 mm, 60 mm]], d: [[28.4 mm, 19.4 mm, 12 mm], [34.4 mm, 24.4 mm, 14 mm], [33.4 mm, 27.4 mm, 14 mm], [34.4 mm, 28.4 mm, 14 mm], [33.4 mm, 26.4 mm, 12 mm]]), blend: 0.2 mm),
+    cut(group([
+      limb([[0, 0.5 mm, 101 mm], [0, 0, 92 mm], [0, -1 mm, 80 mm], [0, -1.2 mm, 70 mm], [0, -0.4 mm, 60 mm]], d: [[29.04 mm, 20.04 mm, 12 mm], [35.04 mm, 25.04 mm, 14 mm], [34.04 mm, 28.04 mm, 14 mm], [35.04 mm, 29.04 mm, 14 mm], [34.04 mm, 27.04 mm, 12 mm]]),
+      cut(slab(rect(200 mm, 200 mm), 100 mm, on: xy, at: [0, 0, 5.2 mm]), blend: 0.8 mm),
+      cut(slab(path([-2.78 mm, 112 mm], line([-2.78 mm, 96 mm]), spline([[-5.28 mm, 86 mm], [-9.28 mm, 74 mm], [-14.78 mm, 62 mm], [-18.78 mm, 50 mm]]), line([18.78 mm, 50 mm]), spline([[14.78 mm, 62 mm], [9.28 mm, 74 mm], [5.28 mm, 86 mm], [2.78 mm, 96 mm]]), line([2.78 mm, 112 mm])), 30 mm, on: xz, at: [0, -17 mm, 0]), blend: 0.4 mm),
+      keep(slab(path([-4.92 mm, 112 mm], line([-4.92 mm, 96 mm]), spline([[-7.42 mm, 86 mm], [-11.42 mm, 74 mm], [-16.92 mm, 62 mm], [-20.92 mm, 50 mm]]), line([20.92 mm, 50 mm]), spline([[16.92 mm, 62 mm], [11.42 mm, 74 mm], [7.42 mm, 86 mm], [4.92 mm, 96 mm]]), line([4.92 mm, 112 mm])), 30 mm, on: xz, at: [0, -17 mm, 0]), blend: 0.4 mm),
+      cut(slab(rect(200 mm, 200 mm), 100 mm, on: xy, at: [0, 0, 147 mm]), blend: 0.8 mm),
+      cut(slab(circle(d: 14.6 mm), 30 mm, on: xy, at: [0, 0.8 mm, 110.4 mm]), blend: 0.1 mm),
+      group([
+      limb([[8.3 mm, 0.8 mm, 101.6 mm], [7.67 mm, 4.05 mm, 101.6 mm], [5.87 mm, 6.81 mm, 101.6 mm], [3.18 mm, 8.65 mm, 101.6 mm], [0, 9.3 mm, 101.6 mm], [-3.18 mm, 8.65 mm, 101.6 mm], [-5.87 mm, 6.81 mm, 101.6 mm], [-7.67 mm, 4.05 mm, 101.6 mm], [-8.3 mm, 0.8 mm, 101.6 mm], [-7.67 mm, -2.45 mm, 101.6 mm], [-5.87 mm, -5.21 mm, 101.6 mm], [-3.18 mm, -7.05 mm, 101.6 mm], [0, -7.7 mm, 101.6 mm], [3.18 mm, -7.05 mm, 101.6 mm], [5.87 mm, -5.21 mm, 101.6 mm], [7.67 mm, -2.45 mm, 101.6 mm], [8.3 mm, 0.8 mm, 101.6 mm]], d: [[3.24 mm, 3.24 mm, 6.84 mm]]),
+      cut(slab(polygon([[-2.6 mm, 110 mm], [2.6 mm, 110 mm], [0.8 mm, 97 mm], [-0.8 mm, 97 mm]]), 20 mm, on: xz, at: [0, -10 mm, 0]), blend: 0.6 mm)
+    ], blend: 4 mm),
+      group([
+      limb([[-14.74 mm, -12.5 mm, 81.22 mm], [-14.1 mm, -13.25 mm, 81.41 mm]], d: 10.84 mm, blend: 0.4 mm)
+    ], blend: 4 mm),
+      group([
+      limb([[33.15 mm, -3.97 mm, 68.57 mm], [33.55 mm, -4.52 mm, 67.84 mm]], d: 10.84 mm, blend: 0.4 mm)
+    ], blend: 4 mm)
+    ], blend: 1 mm), blend: 0.1 mm),
+    cut(slab(circle(d: 20.8 mm), 30 mm, on: xy, at: [0, 0.8 mm, 114.2 mm]), blend: 0.1 mm),
+    cut(ball([-7.2 mm, -10.77 mm, 93.8 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([-8.6 mm, -10.24 mm, 88.4 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([-12.2 mm, -9.96 mm, 75 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([7.2 mm, -10.77 mm, 93.5 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([11 mm, -10.94 mm, 82 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([12.2 mm, -9.96 mm, 75 mm], d: 2.56 mm), blend: 0.1 mm),
+    cut(ball([-1.6 mm, -13.1 mm, 72.6 mm], d: 2.16 mm), blend: 0.1 mm),
+    cut(ball([-1.6 mm, -12.7 mm, 67 mm], d: 2.16 mm), blend: 0.1 mm),
+    cut(ball([10.4 mm, -9.9 mm, 90 mm], d: [9 mm, 7 mm, 9 mm]), blend: 0.2 mm),
+    cut(limb([[0, 1.6 mm, 98 mm], [0, 1.4 mm, 99.2 mm]], d: [[17.4 mm, 17.4 mm, 5.4 mm], [16.4 mm, 16.4 mm, 4.4 mm]]), blend: 0.1 mm),
+    cut(group([
+      limb([[0, 0.6 mm, 99 mm], [0, 0.2 mm, 105.2 mm]], d: [[14.1 mm, 14.1 mm, 7 mm], [13.7 mm, 13.7 mm, 5 mm]]),
+      limb([[6.2 mm, 0.2 mm, 104 mm], [5.73 mm, 2.57 mm, 104 mm], [4.38 mm, 4.58 mm, 104 mm], [2.37 mm, 5.93 mm, 104 mm], [0, 6.4 mm, 104 mm], [-2.37 mm, 5.93 mm, 104 mm], [-4.38 mm, 4.58 mm, 104 mm], [-5.73 mm, 2.57 mm, 104 mm], [-6.2 mm, 0.2 mm, 104 mm], [-5.73 mm, -2.17 mm, 104 mm], [-4.38 mm, -4.18 mm, 104 mm], [-2.37 mm, -5.53 mm, 104 mm], [0, -6 mm, 104 mm], [2.37 mm, -5.53 mm, 104 mm], [4.38 mm, -4.18 mm, 104 mm], [5.73 mm, -2.17 mm, 104 mm], [6.2 mm, 0.2 mm, 104 mm]], d: [[2.7 mm, 2.7 mm, 4.1 mm]], blend: 1 mm)
+    ], blend: 1 mm), blend: 0.1 mm)
+  ], blend: 4 mm, detail: 0.55 mm)
+  // Encaixes das peças vizinhas, para nada se sobrepor
+  for_cabelo = cut(import: "cabelo.part")
+  for_espada = cut(import: "espada.part")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

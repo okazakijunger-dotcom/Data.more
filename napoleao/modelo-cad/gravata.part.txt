@@ -1,0 +1,16 @@
+partdown 3
+part "Gravata preta (Império, 1804–1815)" {
+  material "PLA"
+  color "#1d1d22"
+  made by print(walls: 3, infill: 15, layer: 0.12 mm, multicolor: true, piece: "napoleao")
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // Pano preto em volta do pescoço
+  stock = sculpt([
+    limb([[0, 0.6 mm, 99 mm], [0, 0.2 mm, 105.2 mm]], d: [[14 mm, 14 mm, 7 mm], [13.6 mm, 13.6 mm, 5 mm]]),
+    limb([[6.2 mm, 0.2 mm, 104 mm], [5.73 mm, 2.57 mm, 104 mm], [4.38 mm, 4.58 mm, 104 mm], [2.37 mm, 5.93 mm, 104 mm], [0, 6.4 mm, 104 mm], [-2.37 mm, 5.93 mm, 104 mm], [-4.38 mm, 4.58 mm, 104 mm], [-5.73 mm, 2.57 mm, 104 mm], [-6.2 mm, 0.2 mm, 104 mm], [-5.73 mm, -2.17 mm, 104 mm], [-4.38 mm, -4.18 mm, 104 mm], [-2.37 mm, -5.53 mm, 104 mm], [0, -6 mm, 104 mm], [2.37 mm, -5.53 mm, 104 mm], [4.38 mm, -4.18 mm, 104 mm], [5.73 mm, -2.17 mm, 104 mm], [6.2 mm, 0.2 mm, 104 mm]], d: [[2.6 mm, 2.6 mm, 4 mm]], blend: 1 mm)
+  ], blend: 1 mm, detail: 0.4 mm)
+  // Encaixes das peças vizinhas, para nada se sobrepor
+  for_pele = cut(import: "pele.part")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Base oval: chão do acampamento" {
+  material "PLA"
+  color "#6b4a2e"
+  made by print(walls: 3, infill: 10)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  param long = 250 mm in 240..280 mm "Comprimento"
+  param wide = 190 mm in 185..210 mm "Largura"
+  sketch oval_plan on xy { oval = ellipse(long, wide) }
+  slab = extrude(oval_plan, 10 mm)
+  soft = fillet(edges(slab.top), 2.5 mm)
+  staff_hole = hole(slab.top, at: [-92 mm, 14 mm], d: 5.2 mm, depth: 5.2 mm)
+  color slab.top "#8a9a55"
+  // Pegadas rasas que prendem as botas
+  prints = cut(import: "botas.part", origin: [12 mm, 34 mm, -8.5 mm], gap: 0.15 mm)
+  frame figure = place(origin: [-12 mm, -34 mm, 8.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame table = place(origin: [60 mm, -22 mm, 10 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame staff = place(origin: [-92 mm, 14 mm, 10 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame ground = place(origin: [0, 0, 10 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

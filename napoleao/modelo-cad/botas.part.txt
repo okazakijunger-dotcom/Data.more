@@ -1,0 +1,21 @@
+partdown 3
+part "Botas de montaria (Império, 1804–1815)" {
+  material "PLA"
+  color "#1b1a1c"
+  made by print(walls: 3, infill: 15, layer: 0.12 mm, multicolor: true, piece: "napoleao")
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // Cano alto e liso, mais alto na frente do joelho
+  boots = sculpt([
+    limb([[9 mm, 0.6 mm, 37 mm], [9.2 mm, 1.6 mm, 27 mm], [9.6 mm, 2.2 mm, 14 mm], [9.8 mm, 2.2 mm, 6 mm]], d: [[14.6 mm, 15 mm, 5 mm], [14.6 mm, 15.6 mm, 12 mm], [11.6 mm, 12.4 mm, 12 mm], [11.4 mm, 12 mm, 10 mm]], pair: true),
+    limb([[9.8 mm, 3 mm, 4.6 mm], [11.3 mm, -5.6 mm, 4.4 mm], [13 mm, -12.4 mm, 3.8 mm]], d: [[11 mm, 11.6 mm, 10 mm], [11.4 mm, 11 mm, 9.4 mm], [9.4 mm, 9 mm, 7.8 mm]], pair: true),
+    ball([9 mm, -5 mm, 38.4 mm], d: [9 mm, 5 mm, 8 mm], pair: true, blend: 3 mm),
+    raise(limb([[3 mm, 2.6 mm, 3.2 mm], [6 mm, -8 mm, 3.2 mm], [12 mm, -17 mm, 3.2 mm], [18 mm, -9 mm, 3.2 mm], [16 mm, 3 mm, 3.2 mm], [9.8 mm, 9 mm, 3.2 mm], [3 mm, 2.6 mm, 3.2 mm]], d: 2.6 mm, pair: true), by: 0.6 mm, blend: 0.6 mm),
+    raise(limb([[4 mm, -3 mm, 14 mm], [10 mm, -5 mm, 12.4 mm], [16 mm, -2 mm, 14 mm]], d: 1.8 mm, pair: true), by: -0.7 mm, blend: 1.2 mm),
+    raise(limb([[4 mm, -2 mm, 18 mm], [10 mm, -4.6 mm, 16.6 mm], [16 mm, -1.4 mm, 18 mm]], d: 1.8 mm, pair: true), by: -0.7 mm, blend: 1.2 mm)
+  ], blend: 3 mm, detail: 0.45 mm)
+  // Sola plana, que assenta no rebaixo da base
+  sketch sole_plan on xy { all = rect(120 mm, 120 mm) }
+  sole = cut(sole_plan, depth: 20 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

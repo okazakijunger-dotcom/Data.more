@@ -1,0 +1,36 @@
+partdown 3
+part "Águia imperial (Império, 1804–1815)" {
+  material "PLA"
+  color "#d9ab3a"
+  made by print(walls: 4, infill: 40, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // Base da águia, que encaixa na haste
+  sketch block_plan on xy { block = rect(17 mm, 9 mm, corner: 1 mm) }
+  block = extrude(block_plan, 6.6 mm)
+  frame plate = place(origin: [0, -4.5 mm, 3.3 mm], z: [0, -1, 0], x: [1, 0, 0])
+  // Asas meio abertas e cabeça voltada para a direita dela
+  eagle = sculpt([
+    ball([0, 0.3 mm, 15.4 mm], d: [9.4 mm, 8.4 mm, 14 mm]),
+    limb([[0, 0, 20 mm], [0.2 mm, -0.6 mm, 24.6 mm], [-0.4 mm, -1.2 mm, 27.4 mm]], d: [7.4 mm, 5.6 mm, 6 mm]),
+    limb([[-1.4 mm, -1.6 mm, 27.8 mm], [-4.2 mm, -2 mm, 27.4 mm], [-5.2 mm, -2 mm, 25.8 mm]], d: [4 mm, 2.6 mm, 1.7 mm], blend: 1 mm),
+    group([
+      slab(path([2 mm, 21 mm], spline([[6 mm, 25 mm], [11 mm, 27.6 mm], [17.4 mm, 28.2 mm]]), spline([[18.6 mm, 23 mm], [18 mm, 16 mm], [15.4 mm, 9.6 mm]]), spline([[13 mm, 9 mm], [10.6 mm, 8.4 mm], [6 mm, 9.4 mm], [3 mm, 13 mm]])), 3.4 mm, on: xz, round: 1.6 mm, pair: true),
+      raise(limb([[6.8 mm, -2 mm, 15 mm], [7.4 mm, -2 mm, 10 mm], [8.4 mm, -2 mm, 3 mm]], d: 1 mm, pair: true), by: -0.7 mm, blend: 0.9 mm),
+      raise(limb([[9.6 mm, -2 mm, 17.4 mm], [10.2 mm, -2 mm, 12 mm], [11.2 mm, -2 mm, 4.6 mm]], d: 1 mm, pair: true), by: -0.7 mm, blend: 0.9 mm),
+      raise(limb([[12.2 mm, -2 mm, 19.4 mm], [12.8 mm, -2 mm, 14.4 mm], [13.8 mm, -2 mm, 7.4 mm]], d: 1 mm, pair: true), by: -0.7 mm, blend: 0.9 mm),
+      raise(limb([[14.6 mm, -2 mm, 21 mm], [15.2 mm, -2 mm, 17 mm], [16.2 mm, -2 mm, 11 mm]], d: 1 mm, pair: true), by: -0.7 mm, blend: 0.9 mm)
+    ], blend: 1 mm),
+    limb([[2.5 mm, -0.6 mm, 10.6 mm], [3 mm, -1.4 mm, 7.6 mm]], d: [4 mm, 3 mm], pair: true, blend: 1 mm),
+    limb([[0, 1.6 mm, 11 mm], [0, 2.6 mm, 8 mm]], d: [[6 mm, 3.4 mm, 6 mm], [8 mm, 3 mm, 4 mm]], blend: 2 mm),
+    limb([[-7 mm, -1.4 mm, 7 mm], [7 mm, -1.4 mm, 7 mm]], d: 2.8 mm, blend: 0.6 mm),
+    raise(ball([-1.8 mm, -4 mm, 13 mm], d: 1.6 mm), by: -0.5 mm, blend: 0.8 mm),
+    raise(ball([1.8 mm, -4 mm, 13 mm], d: 1.6 mm), by: -0.5 mm, blend: 0.8 mm),
+    raise(ball([0, -4 mm, 15 mm], d: 1.6 mm), by: -0.5 mm, blend: 0.8 mm),
+    raise(ball([-1.8 mm, -4 mm, 17 mm], d: 1.6 mm), by: -0.5 mm, blend: 0.8 mm),
+    raise(ball([1.8 mm, -4 mm, 17 mm], d: 1.6 mm), by: -0.5 mm, blend: 0.8 mm),
+    raise(ball([0, -4 mm, 19 mm], d: 1.6 mm), by: -0.5 mm, blend: 0.8 mm)
+  ], blend: 1.5 mm, detail: 0.35 mm)
+  staff_hole = hole(block.bottom, at: [0, 0], d: 5.2 mm, depth: 4.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

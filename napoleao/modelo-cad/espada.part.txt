@@ -1,0 +1,22 @@
+partdown 3
+part "Espadinha embainhada de brinquedo (Império, 1804–1815)" {
+  material "PLA"
+  color "#231f20"
+  made by print(walls: 4, infill: 40, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // why: um só bloco maciço, rombudo e de pontas redondas; não sai da bainha e não tem lâmina
+  frame hip = place(origin: [20.5 mm, -11.5 mm, 66.5 mm], z: [0.11825, 0.75878, -0.64053], x: [0, 0.64, 0.77])
+  sketch rod_plan on hip { rod = circle(d: 4.6 mm) }
+  rod = extrude(rod_plan, 50.74 mm)
+  soft_end = fillet(edges(rod.end), 2.1 mm)
+  sketch collar_plan on hip { collar = circle(d: 7 mm) }
+  collar = extrude(collar_plan, 3 mm)
+  sketch knob_plan on hip { knob = circle(d: 5 mm) }
+  knob = extrude(knob_plan, 7 mm, down: true)
+  soft_knob = fillet(edges(knob.end), 2.3 mm)
+  color collar "#d9ab3a"
+  color knob "#d9ab3a"
+  color soft_knob "#d9ab3a"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

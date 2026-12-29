@@ -1,0 +1,26 @@
+partdown 3
+part "Bicorne (Império, 1804–1815)" {
+  material "PLA"
+  color "#17171a"
+  made by print(walls: 3, infill: 15, layer: 0.12 mm, multicolor: true, piece: "napoleao")
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // Usado de lado a lado; a aba de trás é mais alta
+  hat = sculpt([
+    group([
+      slab(spline([[28.6 mm, 0], [20 mm, 9 mm], [9 mm, 14.4 mm], [0, 15.4 mm], [-9 mm, 14.4 mm], [-20 mm, 9 mm], [-28.6 mm, 0], [-20 mm, -9 mm], [-9 mm, -14.4 mm], [0, -15.4 mm], [9 mm, -14.4 mm], [20 mm, -9 mm]]), 60 mm, on: xy, at: [0, 0, 130 mm]),
+      keep(slab(path([-27.2 mm, 125.4 mm], spline([[-23 mm, 129.6 mm], [-15.6 mm, 137 mm], [-7.4 mm, 141.6 mm], [0, 142.6 mm], [7.4 mm, 141.6 mm], [15.6 mm, 137 mm], [23 mm, 129.6 mm], [27.2 mm, 124.4 mm]]), spline([[26.6 mm, 122.4 mm], [20 mm, 122.4 mm], [11 mm, 123.8 mm], [0, 124.4 mm], [-11 mm, 123.8 mm], [-20 mm, 122.4 mm], [-26.6 mm, 122.4 mm], [-27.2 mm, 125.4 mm]])), 28 mm, on: xz, at: [0, -14 mm, 0]), blend: 1.6 mm)
+    ]),
+    group([
+      slab(spline([[28.6 mm, 0], [20 mm, 9 mm], [9 mm, 14.4 mm], [0, 15.4 mm], [-9 mm, 14.4 mm], [-20 mm, 9 mm], [-28.6 mm, 0], [-20 mm, -9 mm], [-9 mm, -14.4 mm], [0, -15.4 mm], [9 mm, -14.4 mm], [20 mm, -9 mm]]), 60 mm, on: xy, at: [0, 0, 130 mm]),
+      keep(slab(path([-27.2 mm, 125.4 mm], spline([[-23 mm, 131.6 mm], [-15.6 mm, 140.4 mm], [-7.4 mm, 146 mm], [0, 147 mm], [7.4 mm, 146 mm], [15.6 mm, 140.4 mm], [23 mm, 131.6 mm], [27.2 mm, 125.6 mm]]), spline([[26.6 mm, 122.4 mm], [20 mm, 122.4 mm], [11 mm, 123.8 mm], [0, 124.4 mm], [-11 mm, 123.8 mm], [-20 mm, 122.4 mm], [-26.6 mm, 122.4 mm], [-27.2 mm, 125.4 mm]])), 28 mm, on: xz, at: [0, 14 mm, 0]), blend: 1.6 mm)
+    ]),
+    cut(slab(spline([[21 mm, 0], [16 mm, 6.6 mm], [8 mm, 11 mm], [0, 11.8 mm], [-8 mm, 11 mm], [-16 mm, 6.6 mm], [-21 mm, 0], [-16 mm, -6.6 mm], [-8 mm, -11 mm], [0, -11.8 mm], [8 mm, -11 mm], [16 mm, -6.6 mm]]), 40 mm, on: xy, at: [0, 0, 154 mm]), blend: 1 mm),
+    ball([0, 0, 130 mm], d: [21 mm, 21 mm, 21 mm], blend: 2 mm)
+  ], blend: 1.5 mm, detail: 0.45 mm)
+  // Encaixes das peças vizinhas, para nada se sobrepor
+  for_pele = cut(import: "pele.part", gap: 0.12 mm)
+  for_cabelo = cut(import: "cabelo.part", gap: 0.12 mm)
+  for_cocarda = cut(import: "cocarda.part")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

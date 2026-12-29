@@ -1,0 +1,16 @@
+partdown 3
+part "Placa da Legião de Honra (Império, 1804–1815)" {
+  material "PLA"
+  color "#d9dde2"
+  made by print(walls: 3, infill: 15, layer: 0.12 mm, multicolor: true, piece: "napoleao")
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // Estrela de prata, no lado esquerdo do peito
+  frame chest = place(origin: [10.4 mm, -9.9 mm, 90 mm], z: [0.4, -0.9, 0.1], x: [1, 0, 0])
+  sketch star_plan on chest { star = spin(polygon([[-1.7 mm, 0], [1.7 mm, 0], [0, 3.7 mm]]), count: 5) + circle(d: 4.4 mm) }
+  star = extrude(star_plan, 2.6 mm, both: true)
+  sketch center_plan on chest { disc = circle(d: 2.8 mm) }
+  center = extrude(center_plan, 1.9 mm)
+  color center "#d9ab3a"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,33 @@
+partdown 3
+part "Mesa de campanha dobrável (Império, 1804–1815)" {
+  material "PLA"
+  color "#8a5630"
+  made by print(walls: 4, infill: 40, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  param long = 84 mm in 76..88 mm "Comprimento do tampo"
+  param deep = 56 mm in 50..58 mm "Largura do tampo"
+  sketch top_plan on xy(58.5 mm) { board = rect(long, deep, corner: 2.5 mm) }
+  top_board = extrude(top_plan, 4 mm, down: true)
+  soft = fillet(edges(top_board.start, top_board.sides), 1 mm)
+  // Pés em X, como numa mesa que dobra
+  sketch front_legs_plan on xz(22 mm) { legs = stroke([[-33.2 mm, 0], [30 mm, 54.5 mm]], width: 4.6 mm) + stroke([[33.2 mm, 0], [-30 mm, 54.5 mm]], width: 4.6 mm) }
+  front_legs = extrude(front_legs_plan, 4.6 mm, down: true)
+  sketch back_legs_plan on xz(-22 mm) { legs = stroke([[-33.2 mm, 0], [30 mm, 54.5 mm]], width: 4.6 mm) + stroke([[33.2 mm, 0], [-30 mm, 54.5 mm]], width: 4.6 mm) }
+  back_legs = extrude(back_legs_plan, 4.6 mm)
+  // Travessas entre os pés
+  sketch bars_plan on xz(20 mm) { bars = repeat(circle(d: 4.4 mm), at: [[0, 27.8 mm], [-25.8 mm, 7.1 mm], [25.8 mm, 7.1 mm]]) }
+  bars = extrude(bars_plan, 40 mm, down: true)
+  // Pés aparados no plano do chão
+  flat_feet = cut(below: xy)
+  // Cantoneiras e pino de latão
+  sketch pins_plan on xz(22 mm) { pins = circle(d: 5 mm, center: [0, 27.8 mm]) }
+  pins = extrude(pins_plan, 1 mm)
+  sketch corners_plan on top_board.start { plates = repeat(circle(d: 5 mm), at: grid(center: [0, 0], count: [2, 2], step: [long - 7 mm, deep - 7 mm])) }
+  corners = extrude(corners_plan, 0.6 mm)
+  color pins "#d9ab3a"
+  color corners "#d9ab3a"
+  color top_board.start "#a56b3c"
+  frame map_place = place(origin: [5 mm, 2.5 mm, 58.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
