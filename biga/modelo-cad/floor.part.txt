@@ -1,0 +1,29 @@
+partdown 3
+part "Piso de tiras trançadas" {
+  material "Rawhide" (density: 1100 kg/m3)
+  color "#eadcbd"
+  made by cut then sew
+  or made by cut, material "Leather" (density: 950 kg/m3)
+  // why: sem vestígios do piso nos achados, a trama de couro cru é uma hipótese
+  // Tiras de lado a lado
+  sketch weft_a_line on xz(294 mm) { outline = stroke([[-456 mm, 611.5 mm], [-393 mm, 611.5 mm], [-375 mm, 608.5 mm], [-329 mm, 608.5 mm], [-311 mm, 611.5 mm], [-265 mm, 611.5 mm], [-247 mm, 608.5 mm], [-201 mm, 608.5 mm], [-183 mm, 611.5 mm], [-137 mm, 611.5 mm], [-119 mm, 608.5 mm], [-73 mm, 608.5 mm], [-55 mm, 611.5 mm], [-9 mm, 611.5 mm], [9 mm, 608.5 mm], [55 mm, 608.5 mm], [73 mm, 611.5 mm], [119 mm, 611.5 mm], [137 mm, 608.5 mm], [183 mm, 608.5 mm], [201 mm, 611.5 mm], [247 mm, 611.5 mm], [265 mm, 608.5 mm], [311 mm, 608.5 mm], [329 mm, 611.5 mm], [375 mm, 611.5 mm], [393 mm, 608.5 mm], [456 mm, 608.5 mm]], width: 3 mm) }
+  weft_a = extrude(weft_a_line, 44 mm)
+  weft_a_row = repeat(weft_a, count: 5, by: [0, 128 mm, 0])
+  sketch weft_b_line on xz(230 mm) { outline = stroke([[-456 mm, 608.5 mm], [-393 mm, 608.5 mm], [-375 mm, 611.5 mm], [-329 mm, 611.5 mm], [-311 mm, 608.5 mm], [-265 mm, 608.5 mm], [-247 mm, 611.5 mm], [-201 mm, 611.5 mm], [-183 mm, 608.5 mm], [-137 mm, 608.5 mm], [-119 mm, 611.5 mm], [-73 mm, 611.5 mm], [-55 mm, 608.5 mm], [-9 mm, 608.5 mm], [9 mm, 611.5 mm], [55 mm, 611.5 mm], [73 mm, 608.5 mm], [119 mm, 608.5 mm], [137 mm, 611.5 mm], [183 mm, 611.5 mm], [201 mm, 608.5 mm], [247 mm, 608.5 mm], [265 mm, 611.5 mm], [311 mm, 611.5 mm], [329 mm, 608.5 mm], [375 mm, 608.5 mm], [393 mm, 611.5 mm], [456 mm, 611.5 mm]], width: 3 mm) }
+  weft_b = extrude(weft_b_line, 44 mm)
+  weft_b_row = repeat(weft_b, count: 4, by: [0, 128 mm, 0])
+  // Tiras da frente para trás, passando por cima e por baixo
+  sketch warp_a_line on yz(-438 mm) { outline = stroke([[-356 mm, 608.5 mm], [-293 mm, 608.5 mm], [-275 mm, 611.5 mm], [-229 mm, 611.5 mm], [-211 mm, 608.5 mm], [-165 mm, 608.5 mm], [-147 mm, 611.5 mm], [-101 mm, 611.5 mm], [-83 mm, 608.5 mm], [-37 mm, 608.5 mm], [-19 mm, 611.5 mm], [27 mm, 611.5 mm], [45 mm, 608.5 mm], [91 mm, 608.5 mm], [109 mm, 611.5 mm], [155 mm, 611.5 mm], [173 mm, 608.5 mm], [236 mm, 608.5 mm]], width: 3 mm) }
+  warp_a = extrude(warp_a_line, 44 mm)
+  warp_a_row = repeat(warp_a, count: 7, by: [128 mm, 0, 0])
+  sketch warp_b_line on yz(-374 mm) { outline = stroke([[-356 mm, 611.5 mm], [-293 mm, 611.5 mm], [-275 mm, 608.5 mm], [-229 mm, 608.5 mm], [-211 mm, 611.5 mm], [-165 mm, 611.5 mm], [-147 mm, 608.5 mm], [-101 mm, 608.5 mm], [-83 mm, 611.5 mm], [-37 mm, 611.5 mm], [-19 mm, 608.5 mm], [27 mm, 608.5 mm], [45 mm, 611.5 mm], [91 mm, 611.5 mm], [109 mm, 608.5 mm], [155 mm, 608.5 mm], [173 mm, 611.5 mm], [236 mm, 611.5 mm]], width: 3 mm) }
+  warp_b = extrude(warp_b_line, 44 mm)
+  warp_b_row = repeat(warp_b, count: 7, by: [128 mm, 0, 0])
+  // Recorte na forma do quadro, com folga para as amarrações
+  sketch inside on xy(600 mm) {
+    hole_shape = rect(888 mm, 568 mm, center: [0, -60 mm], corner: [264 mm, 264 mm, 4 mm, 4 mm])
+    outline = hole_shape - rect(18 mm, 12 mm, center: [37 mm, -343 mm]) - rect(18 mm, 12 mm, center: [37 mm, 223 mm]) - rect(18 mm, 12 mm, center: [-37 mm, -343 mm]) - rect(18 mm, 12 mm, center: [-37 mm, 223 mm]) - rect(12 mm, 18 mm, center: [443 mm, 37 mm]) - rect(12 mm, 18 mm, center: [-443 mm, 37 mm]) - rect(12 mm, 18 mm, center: [443 mm, -37 mm]) - rect(12 mm, 18 mm, center: [-443 mm, -37 mm])
+  }
+  trimmed = cut(inside, outside: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

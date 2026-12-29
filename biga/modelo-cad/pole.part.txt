@@ -1,0 +1,36 @@
+partdown 3
+part "Lança" {
+  material "Ash" (density: 680 kg/m3)
+  color "#cf9f5c"
+  made by saw then "steam bending"
+  or made by cnc_router, material "Birch plywood" (density: 680 kg/m3)
+  or made by carve
+  // Trecho reto, sob o piso e sobre o eixo
+  sketch rear_plan on xz(-290 mm) { outline = circle(d: 60 mm, center: [0, 555 mm]) }
+  rear = extrude(rear_plan, 770 mm)
+  // Curva em S que sobe até a altura do pescoço dos cavalos
+  sketch s0 on place(origin: [0, -480 mm, 555.00 mm], z: [0, -1, 0.0000], x: [1, 0, 0]) { outline = circle(d: 60 mm) }
+  sketch s1 on place(origin: [0, -880 mm, 640.80 mm], z: [0, -1, 0.3960], x: [1, 0, 0]) { outline = circle(d: 57.5 mm) }
+  sketch s2 on place(origin: [0, -1280 mm, 845.40 mm], z: [0, -1, 0.5940], x: [1, 0, 0]) { outline = circle(d: 54.5 mm) }
+  sketch s3 on place(origin: [0, -1680 mm, 1089.60 mm], z: [0, -1, 0.5940], x: [1, 0, 0]) { outline = circle(d: 51.5 mm) }
+  sketch s4 on place(origin: [0, -2080 mm, 1294.20 mm], z: [0, -1, 0.3960], x: [1, 0, 0]) { outline = circle(d: 48.5 mm) }
+  sketch s5 on place(origin: [0, -2480 mm, 1380.00 mm], z: [0, -1, 0.0000], x: [1, 0, 0]) { outline = circle(d: 46 mm) }
+  rise = loft([s0, s1, s2, s3, s4, s5], leave: [0, -1, 0], arrive: [0, -1, 0])
+  // Ponta reta, onde o jugo é amarrado
+  sketch tip_plan on xz(2480 mm) { outline = circle(d: 46 mm, center: [0, 1380 mm]) }
+  tip = extrude(tip_plan, 280 mm)
+  // Faixa pintada de ocre
+  sketch band_plan on xz(2725 mm) { outline = circle(d: 48 mm, center: [0, 1380 mm]) }
+  tip_band = extrude(band_plan, 20 mm)
+  // Encaixe raso sobre o eixo
+  sketch notch_plan on yz { outline = circle(d: 60 mm, center: [0, 500 mm]) }
+  axle_notch = cut(notch_plan)
+  // Furo da cavilha do jugo
+  frame pin_place = place(origin: [0, -2660 mm, 1410 mm], z: [0, 0, 1], x: [1, 0, 0])
+  pin_hole = hole(pin_place, at: [0, 0], d: 14 mm)
+  soft_rear = fillet(edges(rear.back), 6 mm)
+  color tip_band.sides "#a53a22"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame on_axle = place(origin: [0, 0, 555 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame yoke_seat = place(origin: [0, -2660 mm, 1422 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "Cavalete de exposição" {
+  material "Painted pine" (density: 520 kg/m3)
+  color "#6f7a78"
+  made by saw then glue
+  or made by cnc_router
+  // why: sem cavalos, a lança precisa de apoio; esta peça é do museu, não da biga
+  // Base em cruz
+  sketch base_plan on xy {
+    across = rect(760 mm, 80 mm, center: [0, -2520 mm], corner: 12 mm)
+    along = rect(80 mm, 620 mm, center: [0, -2520 mm], corner: 12 mm)
+    outline = across + along
+  }
+  base = extrude(base_plan, 36 mm)
+  // Coluna
+  sketch column_plan on xy(30 mm) { outline = rect(50 mm, 50 mm, center: [0, -2520 mm], corner: 6 mm) }
+  column = extrude(column_plan, 1300 mm)
+  // Escoras
+  sketch brace_plan on xz(2505 mm) {
+    one = polygon([[20 mm, 300 mm], [20 mm, 250 mm], [235 mm, 30 mm], [285 mm, 30 mm]])
+    outline = one + mirror(one, across: y)
+  }
+  braces = extrude(brace_plan, 30 mm)
+  // Berço da lança
+  sketch cradle_plan on xz(2495 mm) { outline = path([-32 mm, 1290 mm], line([32 mm, 1290 mm]), line([48 mm, 1325 mm]), line([48 mm, 1378 mm]), line([-48 mm, 1378 mm]), line([-48 mm, 1325 mm])) - circle(d: 46 mm, center: [0, 1380 mm]) }
+  cradle = extrude(cradle_plan, 50 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

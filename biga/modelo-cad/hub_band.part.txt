@@ -1,0 +1,12 @@
+partdown 3
+part "Cinta do cubo" {
+  material "Rawhide" (density: 1100 kg/m3)
+  color "#eadcbd"
+  made by cut then sew
+  or made by cut, material "Leather" (density: 950 kg/m3)
+  // Couro cru que encolhe ao secar e aperta a boca do cubo
+  sketch half on xz { outline = rect(6 mm, 22 mm, center: [53 mm, 107 mm], corner: 1.5 mm) }
+  band = revolve(half, axis: y)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flipped = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

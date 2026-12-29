@@ -1,0 +1,30 @@
+partdown 3
+part "Anteparo de couro" {
+  material "Leather" (density: 950 kg/m3)
+  color "#d8b98a"
+  made by cut then sew
+  or made by cut, material "Rawhide" (density: 1100 kg/m3)
+  // rough: nenhum anteparo foi preservado; altura e desenho são hipóteses
+  sketch plan on xy(628 mm) {
+    middle = rect(924 mm, 604 mm, center: [0, -60 mm], corner: [282 mm, 282 mm, 22 mm, 22 mm])
+    outline = (offset(middle, 18.2 mm) - offset(middle, 14.2 mm)) - rect(1200 mm, 400 mm, center: [0, 310 mm])
+  }
+  sheet = extrude(plan, 172 mm)
+  // Faixas pintadas de ocre, no alto e embaixo
+  sketch upper_plan on xy(780 mm) {
+    middle = rect(924 mm, 604 mm, center: [0, -60 mm], corner: [282 mm, 282 mm, 22 mm, 22 mm])
+    outline = (offset(middle, 19.4 mm) - offset(middle, 14.2 mm)) - rect(1200 mm, 400 mm, center: [0, 310 mm])
+  }
+  upper_band = extrude(upper_plan, 20 mm)
+  sketch lower_plan on xy(628 mm) {
+    middle = rect(924 mm, 604 mm, center: [0, -60 mm], corner: [282 mm, 282 mm, 22 mm, 22 mm])
+    outline = (offset(middle, 19.4 mm) - offset(middle, 14.2 mm)) - rect(1200 mm, 400 mm, center: [0, 310 mm])
+  }
+  lower_band = extrude(lower_plan, 20 mm)
+  // Ziguezague no gosto da cerâmica das estepes
+  sketch zigzag_plan on xz { line_shape = stroke([[-414.1 mm, 740 mm], [-383.9 mm, 690 mm], [-349.1 mm, 740 mm], [-310.4 mm, 690 mm], [-268.6 mm, 740 mm], [-224.8 mm, 690 mm], [-180.0 mm, 740 mm], [-135.0 mm, 690 mm], [-90.0 mm, 740 mm], [-45.0 mm, 690 mm], [0.0 mm, 740 mm], [45.0 mm, 690 mm], [90.0 mm, 740 mm], [135.0 mm, 690 mm], [180.0 mm, 740 mm], [224.8 mm, 690 mm], [268.6 mm, 740 mm], [310.4 mm, 690 mm], [349.1 mm, 740 mm], [383.9 mm, 690 mm], [414.1 mm, 740 mm]], width: 13 mm) }
+  zigzag = offset(sheet.sides.near([0, -380.2 mm, 715 mm]) + sheet.sides.near([392.24 mm, -292.24 mm, 715 mm]) + sheet.sides.near([-392.24 mm, -292.24 mm, 715 mm]), by: 1 mm, within: zigzag_plan)
+  color upper_band.sides + lower_band.sides "#a53a22"
+  color sheet.sides.near([0, -381.2 mm, 740 mm]) + sheet.sides.near([349.1 mm, -329.25 mm, 740 mm]) + sheet.sides.near([-349.1 mm, -329.25 mm, 740 mm]) "#a53a22"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

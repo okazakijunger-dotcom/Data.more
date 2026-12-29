@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A biga das estepes</title>
+<meta name="claude:search" content="Dossiê ilustrado em português sobre a biga de rodas raiadas da Idade do Bronze: modelo 3D interativo de um carro tipo Sintashta, mapa animado da difusão pela Eurásia entre 2200 e 1200 a.C., comparação de rodas, debates acadêmicos e fontes. Fundo amarelo-palha com vermelho ocre. Também: chariot, carro de guerra, indo-europeus, indo-iranianos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Grenze:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--straw:light-dark(#e9bd47,#5c4310);--on:light-dark(#22160c,#fbeecb);--bg:light-dark(#fffefa,#1a120b);--ink:light-dark(#22160c,#f3e6cd);--mut:light-dark(#66543f,#bfa988);--red:light-dark(#b3261a,#ff7a5e);--land:light-dark(#efd595,#4a3714);--sea:light-dark(#fffefa,#1a120b);--rule:light-dark(#d9c9a6,#4a3a25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",Candara,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,68px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1,h2,h3{font-family:Grenze,Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,52px)}h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:14px}h3{font-size:23px;margin-bottom:6px}
+p{margin:0 0 14px;max-width:68ch}a{color:inherit;text-underline-offset:3px}
+.straw{background:var(--straw);color:var(--on)}
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:center}
+.hero img{display:block;width:100%;height:auto}
+.hero p{font-size:19px;margin-top:16px}
+nav{display:flex;gap:4px;overflow-x:auto;border-top:1px solid color-mix(in srgb,var(--on) 30%,transparent);margin-top:20px}
+nav a{flex:none;padding:12px 14px 12px 0;text-decoration:none;font-weight:500;min-height:44px}nav a:hover{text-decoration:underline}
+#modelo3d{min-height:70vh;height:70vh}
+#modelo3d a{display:inline-block;padding:12px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+table{border-collapse:collapse;width:100%}td,th{text-align:start;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--rule)}th{font-weight:700}
+.wheels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2.4vw,34px);margin-top:22px}
+.wheels svg{width:100%;height:auto;display:block;max-width:210px}.wheels b{display:block;font-size:19px;margin-top:10px}.wheels span{display:block;line-height:1.35;color:color-mix(in srgb,var(--on) 82%,transparent)}
+#map{width:100%;height:auto;display:block}
+#map text{font:500 17px "Alegreya Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:4px;stroke-linejoin:round}
+#map .land{fill:var(--land)}#map .dot{fill:var(--red)}#map .ln{fill:none;stroke:var(--red);stroke-width:3}#map .dash{stroke-dasharray:3 8;stroke-linecap:round}
+#map g{transition:opacity .3s}#map .off{opacity:0}
+.ctl{display:flex;gap:16px;align-items:center;margin:6px 0 24px;flex-wrap:wrap}
+.ctl button{min-height:44px;padding:0 20px;border:0;background:var(--red);color:var(--bg);font:700 16px "Alegreya Sans",sans-serif;border-radius:3px;cursor:pointer}
+.ctl input{flex:1 1 200px;min-height:44px;accent-color:var(--red)}.ctl output{font:600 26px Grenze,serif;min-width:7.2em}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.tl{display:grid;gap:0}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--rule);transition:opacity .3s}.row.dim{opacity:.35}
+.row h3{font-size:21px}.row small{font-size:15px;color:var(--mut)}
+.bar{position:relative;height:12px;background:linear-gradient(var(--rule),var(--rule)) center/100% 1px no-repeat;margin:7px 0 8px}.bar i{position:absolute;height:12px;background:var(--red);min-width:8px}
+.row p{margin:0;max-width:75ch}
+.esc{display:grid;gap:18px;margin:22px 0}.esc b{font:600 clamp(34px,6vw,52px)/1 Grenze,serif;margin-right:12px}.esc i{display:block;height:18px;background:var(--red);margin-top:8px;min-width:4px}
+.src{columns:2;column-gap:44px;padding-left:20px;font-size:16px}.src li{break-inside:avoid;margin-bottom:9px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:4px 0}.stack td+td::before{content:attr(data-l)': ';font-weight:700}}
+@media(max-width:760px){.hero .top,.two{grid-template-columns:minmax(0,1fr)}.wheels{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr);gap:4px}.src{columns:1}.scroll{overflow-x:auto}#map{width:660px}#map text{font-size:21px}}
+@media(prefers-reduced-motion:reduce){#map g,.row{transition:none}}
+</style></head><body>
+<header class="band straw hero"><div class="in top"><div>
+<h1>Em oito séculos, a biga foi das estepes à China</h1>
+<p>Por volta de 2000 a.C., ao sul dos Urais, alguém enterrou seus mortos com carros leves de duas rodas raiadas, puxados por cavalos. São os candidatos mais antigos e bem datados ao título de biga. Até 1200 a.C. o mesmo tipo de veículo estava na Anatólia, no Egito, na Grécia, na Índia, na Escandinávia e em Anyang.</p>
+</div><img src="biga.webp" width="1264" height="730" alt="Reconstituição 3D de uma biga do tipo Sintashta: duas rodas de dez raios, plataforma baixa em D, varal longo e canga para dois cavalos"></div>
+<div class="in"><nav aria-label="Seções"><a href="#modelo">Modelo 3D</a><a href="#rodas">Rodas</a><a href="#mapa">Difusão</a><a href="#indo">Indo-europeia?</a><a href="#arma">Superarma?</a><a href="#debates">Debates</a><a href="#fontes">Fontes</a></nav></div></header>
+
+<section class="band" id="modelo"><div class="in"><h2>Gire, desmonte e meça o carro</h2>
+<p>O modelo está em tamanho real. É uma peça didática, para ver e não para montar, sem armas nem tripulação. O suporte cinza é do museu: sem cavalos, o varal precisa de apoio. Arraste para girar; em “Try it”, dois cavalos levam o carro a passo.</p>
+<div id="modelo3d" title="Biga das estepes"><a href="https://claude.ai/artifact/NLjjkEzcKR7NV7KnggD3UJ">Abrir o modelo 3D da biga</a></div>
+<div class="two" style="margin-top:34px"><div><h3>O que a arqueologia mostra</h3>
+<p>A madeira apodreceu. Restaram as covas onde as rodas foram encaixadas e, em alguns túmulos, a marca de raios e aros na terra. Delas saem os dados firmes: roda raiada, 8 a 12 raios e distância média de 136 ± 12 cm entre as rodas.</p></div>
+<div><h3>O que o modelo supõe</h3>
+<p>Diâmetro de cerca de 1 m, plataforma em D, guarda-corpo baixo, piso, curva do varal e canga são hipóteses, apoiadas em carros mais tardios e mais bem preservados. Os dez raios são o meio da faixa conhecida. As cores são escolha nossa.</p></div></div>
+</div></section>
+
+<section class="band straw" id="rodas"><div class="in"><h2>Cada região refez a roda do seu jeito</h2>
+<p>O raio troca madeira maciça por ar: a roda fica leve o bastante para um par de cavalos puxar em velocidade. O número de raios virou quase uma assinatura regional. As rodas abaixo mostram a contagem de raios, não o tamanho.</p>
+<div class="wheels" id="wh"></div></div></section>
+
+<section class="band" id="mapa"><div class="in"><h2>Onde e quando a biga aparece</h2>
+<p>Cada ponto marca a primeira evidência discutida na região. Linha cheia: ligação com bom apoio. Linha pontilhada: ligação discutida. As linhas unem regiões e não traçam rotas.</p>
+<div class="scroll" tabindex="0" aria-label="Mapa, role para o lado"><svg id="map" viewBox="0 0 1000 520" role="img" aria-label="Mapa da Eurásia com as primeiras evidências de bigas entre 2200 e 1200 a.C."></svg></div>
+<div class="ctl"><button id="play" type="button">Reproduzir</button><input id="ano" type="range" min="0" max="1000" step="10" value="1000" aria-label="Ano"><output id="out" for="ano"></output></div>
+<div class="tl" id="tl"></div></div></section>
+
+<section class="band straw" id="indo"><div class="in"><h2>“Indo-europeia” é meia verdade</h2><div class="two"><div>
+<p><b>A roda é mais velha que a biga.</b> O protoindo-europeu tinha ao menos cinco palavras para partes de veículos com rodas. Isso indica falantes que conheciam carroças, depois de 4000–3500 a.C. São carroças pesadas, muito anteriores ao carro de raios.</p>
+<p><b>A biga pertence a um ramo.</b> A mesma raiz que deu “roda” em latim (<i>rota</i>) passou a significar “carro” em sânscrito (<i>ratha</i>) e avéstico. Sintashta costuma ser associada aos antepassados dos falantes indo-iranianos. É uma inferência: ninguém ali deixou escrita.</p></div><div>
+<p><b>Os cavalos contam duas histórias.</b> O DNA antigo mostra que o cavalo doméstico moderno nasceu no baixo Volga-Don e se espalhou a partir de cerca de 2200 a.C. Para a Ásia, os autores ligam cavalos, bigas e línguas indo-iranianas. Para a Europa, rejeitam a ideia de que cavaleiros levaram as línguas indo-europeias por volta de 3000 a.C.</p>
+<p><b>Quem a adotou falava de tudo.</b> Egípcios, hurritas e chineses da dinastia Shang não eram indo-europeus. A biga viajou como técnica, com cavalos, tratadores e artesãos, e não só na bagagem de um povo.</p></div></div></div></section>
+
+<section class="band" id="arma"><div class="in"><h2>Superarma, com ressalvas</h2>
+<p>A escala cresce depressa nos textos. São três tipos de documento diferentes, então compare a ordem de grandeza, não o número exato.</p>
+<div class="esc" id="esc"></div>
+<div class="two"><div><h3>Por que funcionava</h3>
+<p>Era uma plataforma de tiro rápida. Robert Drews defende que o carro do fim da Idade do Bronze servia sobretudo a arqueiros em movimento, com infantaria de apoio. Também era caro e visível: exigia cavalos treinados, marceneiros e um condutor. Por isso aparece em túmulos de elite, em selos e em presentes entre reis.</p></div>
+<div><h3>Por que acabou</h3>
+<p>Drews atribui a queda, por volta de 1200 a.C., a infantes com dardos e espadas longas. A tese é contestada: outros apontam a cavalaria montada, que na Assíria só substituiu os carros séculos depois. O próprio Drews admite que a biga pouco servia em cercos. Ela sobreviveu em desfiles, corridas e ritos.</p></div></div></div></section>
+
+<section class="band" id="debates" style="padding-top:0"><div class="in"><h2>O que ainda se discute</h2>
+<table class="stack"><thead><tr><th>Pergunta</th><th>Uma leitura</th><th>A outra</th></tr></thead><tbody>
+<tr><td><b>Nasceu na estepe ou no Oriente Próximo?</b></td><td>As datas de Kamennyj Ambar-5 não são posteriores aos primeiros protocarros do Oriente Próximo (Lindner, 2020).</td><td>Littauer e Crouwel defendem evolução local no Oriente Próximo, onde já havia carros de duas rodas maciças.</td></tr>
+<tr><td><b>O carro de Sintashta era uma biga de verdade?</b></td><td>Sim: a largura comporta um condutor ou condutor e passageiro (Chechushkov e Epimakhov, 2018).</td><td>Não: estreito e instável demais para guerra ou corrida, seria uma carroça raiada (Littauer e Crouwel, 1996; Raulwing e Burmeister, 2012).</td></tr>
+<tr><td><b>Os carros de Sinauli, na Índia, são bigas?</b></td><td>Parte da imprensa e alguns pesquisadores os chamam de carros de guerra de cerca de 1900 a.C.</td><td>As rodas são maciças, sem raios, e a canga lembra a de carros de boi.</td></tr>
+<tr><td><b>Os chineses inventaram a sua?</b></td><td>O consenso atual é de chegada pela estepe do norte: ela surge pronta em Anyang.</td><td>A execução é própria: mais larga e com mais raios que a da estepe.</td></tr></tbody></table>
+</div></section>
+
+<section class="band straw" id="fontes"><div class="in"><h2>Fontes e limites</h2>
+<p>Esta síntese usa resumos e trechos dos trabalhos abaixo, obtidos por busca. Os textos completos não puderam ser abertos durante a pesquisa. Para citar em trabalho acadêmico, confira os números no original, sobretudo os marcados como fonte secundária.</p>
+<ol class="src" id="src"></ol></div></section>
+
+<script type="module">
+try{const e=await claude.use("embed");await e?.render?.(document.getElementById("modelo3d"),{server:"Artifacts",tool:"render_artifact",input:{slug:"https://claude.ai/artifact/NLjjkEzcKR7NV7KnggD3UJ"},editable:false})}catch{}
+</script>
+<script>{
+const $=i=>document.getElementById(i),M={"land":"M961,387L957,396L948,397L943,390L945,384L953,376L957,373L961,375L960,381ZM290,333L283,336L283,338L283,339L274,341L271,339L270,334L274,335L275,335L276,333L282,334ZM207,306L210,311L216,313L222,315L221,317L225,317L223,320L212,317L213,315L204,310ZM160,256L153,263L153,266L149,270L146,264L143,261L136,251L139,247L147,252L154,255ZM133,207L133,215L125,227L122,224L118,226L117,222L123,211L125,205L128,208ZM140,199L134,205L132,202L134,195L137,192L143,191ZM999,0L1000,1L1000,28L1000,28L995,30L1000,39L1000,42L1000,42L996,47L987,41L983,33L988,27L978,16L972,10L986,10L992,8L992,8L997,5L996,0L999,0ZM967,0L970,7L962,2L959,0L967,0ZM111,51L99,49L93,42L104,37L109,27L120,27L127,26L130,29L131,38L124,41L120,47ZM225,88L218,93L216,86L217,82L226,83ZM168,15L157,20L162,23L167,26L161,32L152,36L156,40L153,54L155,57L151,69L150,73L155,79L150,84L146,84L145,90L137,91L131,86L120,82L119,79L113,80L109,75L103,76L102,72L116,69L122,71L115,64L117,59L123,61L124,55L129,50L136,56L140,52L141,45L136,39L137,36L142,34L142,30L136,32L142,24L143,19L152,12L160,9L163,12ZM409,295L412,303L415,304L417,307L411,307L409,315L408,318L405,321L404,326L406,334L413,336L418,342L429,345L441,343L442,340L441,333L443,322L437,318L439,311L434,310L437,301L443,304L450,301L445,295L443,289L437,291L436,299L434,292L434,289L436,285L435,281L427,277L424,268L421,265L421,261L427,263L428,255L434,254L440,256L442,246L441,239L434,239L429,236L421,240L414,242L410,248L404,249L396,259L401,269L399,276L406,289ZM940,0L941,1L946,18L950,25L953,40L956,55L958,62L956,73L953,77L946,76L945,89L947,92L944,93L944,98L945,102L951,107L950,112L950,114L950,118L948,123L947,127L950,130L950,132L954,131L960,131L973,136L979,139L988,148L990,154L986,160L984,168L979,173L975,170L971,163L961,157L964,152L954,149L950,150L951,152L949,155L948,153L946,154L943,154L942,149L942,147L940,146L938,141L937,140L933,142L928,142L922,151L921,158L916,166L917,160L913,157L913,148L906,146L904,153L902,164L902,172L897,177L896,184L904,187L910,184L913,188L920,186L922,175L930,174L934,171L938,174L932,184L932,190L929,199L931,208L941,207L950,213L960,217L969,219L974,225L972,231L977,234L983,233L987,240L990,248L987,252L989,264L992,279L992,294L988,309L982,324L975,331L972,338L968,337L966,344L958,355L950,362L953,373L949,376L943,371L943,367L930,371L927,375L921,389L919,401L920,408L932,413L946,419L957,420L966,423L980,436L987,451L983,460L976,472L972,483L965,497L958,494L958,487L948,486L940,489L934,487L924,481L914,481L906,486L904,478L896,482L900,492L901,507L901,516L904,520L896,520L896,520L896,519L892,513L892,505L886,502L882,492L876,489L869,480L862,470L854,464L850,471L843,482L837,484L830,484L829,472L824,464L812,456L812,453L806,454L797,449L792,445L790,440L787,437L781,433L773,435L775,439L774,445L770,444L769,447L766,446L762,447L762,451L756,453L746,458L748,465L745,472L734,483L727,497L721,505L713,514L714,518L712,520L621,520L621,520L618,512L616,501L613,492L600,500L593,499L579,489L583,485L580,481L568,474L561,472L558,465L550,459L534,462L519,463L506,465L489,462L479,460L469,459L465,446L461,444L454,446L445,451L434,447L425,439L417,435L412,425L406,411L402,412L397,408L393,412L388,411L389,416L388,418L390,426L393,435L397,438L398,441L404,446L404,450L403,454L404,457L406,460L407,464L408,466L408,459L411,454L414,453L416,456L416,462L413,468L415,472L416,471L417,474L424,473L432,474L437,474L444,468L451,461L457,455L459,452L460,453L459,457L458,459L459,467L463,474L469,478L475,479L481,481L485,486L488,490L491,491L491,493L488,499L486,502L482,505L479,512L474,511L472,514L471,519L471,520L312,520L312,520L310,514L309,506L303,498L300,496L295,485L296,478L297,472L294,460L291,456L286,452L285,446L286,444L284,438L282,436L281,427L277,418L275,410L270,409L273,404L274,401L276,397L277,396L273,399L269,406L266,411L263,412L261,408L259,402L257,387L256,387L256,399L258,410L261,427L263,433L264,439L269,452L267,453L266,460L274,471L276,474L276,484L274,485L273,495L274,507L277,511L282,515L283,520L0,520L0,190L6,187L10,190L11,197L17,201L23,208L25,210L35,210L43,214L49,213L57,215L69,221L81,228L83,231L91,232L99,236L100,240L105,242L114,243L119,246L116,251L123,251L123,253L117,255L115,259L116,263L110,270L103,272L102,278L105,280L105,285L107,288L113,296L117,297L122,302L130,311L129,321L135,326L144,335L151,343L155,343L161,340L162,332L167,328L174,326L180,327L190,333L191,339L194,340L195,343L203,347L203,351L214,354L221,359L228,365L231,368L238,367L242,365L250,366L255,369L256,375L259,372L265,376L271,379L276,377L279,374L278,374L282,370L285,363L287,360L287,360L292,353L298,347L298,346L299,338L302,335L300,329L304,326L299,326L294,322L287,327L275,325L270,317L262,315L259,318L254,318L248,310L240,308L239,296L236,289L242,283L239,276L250,270L261,273L267,266L280,272L290,268L299,267L310,270L321,280L330,286L339,287L345,289L355,285L357,281L356,273L353,269L349,267L347,263L340,253L333,247L329,240L334,240L341,232L339,227L349,225L349,223L343,223L338,223L333,225L326,224L320,227L319,233L321,236L328,237L326,241L318,241L308,244L305,241L307,237L301,232L303,230L310,229L309,226L299,220L300,217L293,216L289,221L282,227L281,229L277,230L276,229L270,240L265,243L260,249L261,256L260,260L265,265L263,267L255,265L251,267L243,270L242,265L243,263L239,261L236,259L226,258L229,265L225,265L221,264L219,258L217,259L216,266L218,271L215,273L217,279L219,283L217,288L212,283L212,289L207,288L206,298L201,296L197,289L198,280L199,274L198,268L197,261L198,258L197,257L198,255L195,250L197,245L200,239L202,236L202,234L201,233L200,229L198,226L194,219L192,214L187,209L185,199L187,199L186,194L188,190L184,187L180,190L180,186L182,183L182,183L184,183L180,179L173,179L171,184L169,186L169,192L172,200L171,209L174,220L180,223L180,226L177,227L182,233L185,238L189,246L189,248L186,251L184,244L179,240L173,245L176,251L173,255L170,254L162,261L159,260L161,257L165,253L167,252L167,245L167,239L165,237L165,232L162,228L161,222L156,219L154,212L151,203L150,196L153,186L151,183L147,177L144,177L138,179L135,178L126,179L116,170L106,167L102,171L98,177L89,178L80,175L77,177L70,179L63,184L62,191L55,192L50,197L44,195L35,198L27,192L21,187L15,187L10,188L8,185L8,180L10,174L5,168L1,168L0,166L0,159L0,159L2,157L5,152L3,149L5,145L10,140L14,139L18,137L23,133L26,130L27,126L29,123L34,118L35,112L48,113L53,120L60,126L65,132L70,136L79,143L86,140L99,124L100,111L100,104L94,95L98,89L106,92L113,101L119,90L121,97L138,100L144,94L150,95L155,96L159,96L172,86L181,87L185,90L187,88L192,91L192,93L198,91L198,87L201,82L202,76L207,67L209,65L212,63L217,65L220,64L225,64L222,68L219,70L218,73L220,76L217,78L216,76L209,81L208,86L206,89L210,94L208,97L215,98L219,98L223,104L224,108L229,108L239,107L247,107L252,111L251,114L256,116L259,113L268,113L270,105L273,98L278,93L284,92L285,100L290,102L293,95L296,90L294,90L292,86L293,80L301,80L307,81L312,85L318,86L325,83L321,77L312,75L302,75L293,74L293,68L289,63L294,54L295,46L299,42L306,38L319,33L323,32L324,28L319,22L311,21L304,25L303,31L293,35L281,38L272,48L272,56L275,63L266,71L260,71L250,85L244,92L238,88L231,93L225,91L228,82L229,69L232,55L232,48L217,53L210,51L206,43L210,33L221,13L228,11L243,11L256,7L270,0L271,0L358,0L358,0L360,3L365,2L370,9L381,14L396,26L398,31L397,37L392,40L384,41L365,30L362,30L367,38L365,51L370,56L373,59L375,55L373,50L376,47L386,55L391,54L389,47L401,40L405,42L409,45L413,40L410,34L413,29L410,23L422,28L424,33L418,33L418,38L421,42L428,41L430,35L439,32L455,26L459,26L454,31L459,32L463,29L471,29L478,26L483,31L487,25L483,20L485,18L498,20L504,22L521,30L523,25L518,21L518,20L513,19L514,15L511,9L510,7L516,0L532,0L532,0L531,1L534,3L536,8L537,20L543,24L542,30L535,44L540,44L542,41L546,38L547,33L550,28L546,24L548,18L543,18L541,14L543,5L536,0L940,0ZM909,520L911,519L913,520L909,520ZM464,0L464,4L472,11L472,11L470,11L456,10L455,6L448,4L447,0L464,0Z","pts":{"sin":[489,179],"ana":[306,303],"car":[234,190],"egi":[254,376],"mic":[208,284],"mit":[334,331],"lch":[378,300],"kiv":[233,91],"ind":[609,393],"any":[892,221],"kad":[302,348],"vol":[384,211]}},P=M.pts;
+const wheel=n=>{let s='';for(let i=0;i<n;i++){const a=i/n*2*Math.PI;s+=`<line x1="${100+16*Math.cos(a)}" y1="${100+16*Math.sin(a)}" x2="${100+86*Math.cos(a)}" y2="${100+86*Math.sin(a)}"/>`}return `<svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor"><g stroke-width="${n>15?3.5:5.5}">${s}</g><circle cx="100" cy="100" r="89" stroke-width="10"/></g><circle cx="100" cy="100" r="17" fill="currentColor"/><circle cx="100" cy="100" r="6" fill="var(--straw)"/></svg>`};
+$('wh').innerHTML=[[4,'Grécia micênica','4 raios. As tabuinhas citam salgueiro e olmo.'],[6,'Egito, Tutancâmon','6 raios em peças curvadas em V, coladas e presas com couro cru.'],[10,'Sintashta','8 a 12 raios. Entre rodas: 136 ± 12 cm.'],[18,'Anyang, China','18 a 26 raios. Roda de 137 cm e 227 cm entre rodas, em média.'],[28,'Lchashen, Armênia','28 raios. Caixa larga e rasa: 110 × 51 cm.']].map(w=>`<div>${wheel(w[0])}<b>${w[1]}</b><span>${w[2]}</span></div>`).join('');
+
+const R=[
+['vol','Cavalos fora da estepe',2200,2000,'2200–2000 a.C.','Cavalos da linhagem doméstica moderna (DOM2) aparecem na Boêmia, no baixo Danúbio e na Anatólia central. Sem eles não há biga.','Volga-Don: cavalos'],
+['sin','Sintashta, Urais',2040,1730,'2040–1730 a.C.','Túmulos com carros raiados, pares de cavalos e peças de freio. Em Kamennyj Ambar-5, o túmulo 8 foi modelado em 1950–1880 a.C.','Sintashta'],
+['car','Cárpatos',2000,1700,'início do II milênio','Uma das três áreas do Velho Mundo com indícios precoces, ao lado da estepe e do Oriente Próximo. As peças de freio são a pista principal.','Cárpatos'],
+['ana','Anatólia',1900,1700,'c. 1900–1700 a.C.','Imagens de veículos de duas rodas por volta de 1900 a.C. No século XVIII, o texto de Anitta cita 40 parelhas de cavalos em Šalatiwara. Fala em parelhas, não em carros.','Anatólia'],
+['mic','Grécia',1650,1375,'c. 1600 a.C. em diante','Uma peça de freio de chifre em Mitrou tem laços com os Cárpatos e o Danúbio e acompanha a chegada do carro leve. No fim do século XV, os escribas de Cnossos inventariam centenas de carros.','Grécia'],
+['egi','Egito',1560,1330,'c. 1550 a.C. em diante','A primeira menção escrita é de Kamose, que se gaba de tomar cavalos e carros dos hicsos. A entrada pelos hicsos é a explicação usual, mas nenhum carro foi achado em Aváris.','Egito'],
+['ind','Noroeste da Índia',1500,1200,'c. 1500–1200 a.C.','Os hinos do Rigveda são cheios de carros (ratha). A data do texto é estimada e faltam carros raiados escavados dessa época.','Índia védica'],
+['kiv','Escandinávia',1500,1200,'c. 1500–1200 a.C.','Uma laje do túmulo de Kivik mostra um carro de dois cavalos com rodas de quatro raios. O carro solar de Trundholm é de cerca de 1400 a.C. A função ali parece ritual e de prestígio.','Escandinávia'],
+['lch','Cáucaso',1500,1300,'séculos XV–XIV a.C.','Em Lchashen, junto ao lago Sevan, carros quase inteiros. São os parentes mais próximos conhecidos dos de Anyang.','Lchashen'],
+['mit','Mitani',1400,1345,'c. 1400–1345 a.C.','Kikkuli, treinador de Mitani, dita em hitita um manual para cavalos com termos indo-arianos: aika, tera, panza, satta (um, três, cinco, sete). Um tratado de c. 1380 invoca Mitra e Varuna.','Mitani'],
+['any','China Shang',1300,1200,'c. 1300–1200 a.C.','A biga surge já pronta em covas de Anyang, com cavalos e condutores. A origem aceita é a estepe do norte.','Anyang']];
+const L=[['vol','sin',2040,0],['sin','ana',1900,1],['vol','car',2000,0],['car','mic',1650,0],['ana','egi',1560,1],['sin','ind',1500,0],['car','kiv',1500,1],['ana','mit',1400,1],['sin','any',1300,0]];
+const off={vol:[-8,30,'middle'],sin:[0,-16,'middle'],car:[-12,-10,'end'],ana:[-4,-14,'middle'],mic:[-12,20,'end'],egi:[-14,8,'end'],mit:[12,18],lch:[13,4],kiv:[-14,-4,'end'],ind:[14,8],any:[0,-18,'middle']};
+$('map').innerHTML=`<path class="land" d="${M.land}"/>`+L.map(l=>{const a=P[l[0]],b=P[l[1]],dx=b[0]-a[0],dy=b[1]-a[1],mx=(a[0]+b[0])/2+dy*.16,my=(a[1]+b[1])/2-Math.abs(dx)*.16;return `<g data-y="${l[2]}"><path class="ln${l[3]?' dash':''}" d="M${a}Q${mx},${my} ${b}"/></g>`}).join('')+R.map(r=>{const p=P[r[0]],o=off[r[0]];return `<g data-y="${r[2]}"><circle class="dot" cx="${p[0]}" cy="${p[1]}" r="${r[0]=='sin'?10:7}"/><text class="${['mit','lch','vol'].includes(r[0])?'sm':''}" x="${p[0]+o[0]}" y="${p[1]+o[1]}" text-anchor="${o[2]||'start'}">${r[6]}</text></g>`}).join('');
+$('tl').innerHTML=R.map(r=>`<div class="row" data-y="${r[2]}"><div><h3>${r[1]}</h3><small>${r[4]}</small></div><div><div class="bar"><i style="left:${(2200-r[2])/10}%;width:${(r[2]-r[3])/10}%"></i></div><p>${r[5]}</p></div></div>`).join('');
+const s=$('ano'),pb=$('play');let t=0;
+const show=()=>{const y=2200-s.value;$('out').textContent=y+' a.C.';s.setAttribute('aria-valuetext',y+' a.C.');for(const e of document.querySelectorAll('#map [data-y]'))e.classList.toggle('off',+e.dataset.y<y);for(const e of document.querySelectorAll('.row'))e.classList.toggle('dim',+e.dataset.y<y)};
+const stop=()=>{clearInterval(t);t=0;pb.textContent='Reproduzir'};
+s.addEventListener('input',()=>{stop();show()});
+pb.addEventListener('click',()=>{if(t)return stop();if(+s.value>=1000)s.value=0;pb.textContent='Pausar';show();t=setInterval(()=>{s.value=+s.value+10;show();if(+s.value>=1000)stop()},90)});show();
+$('esc').innerHTML=[[40,'40','parelhas de cavalos em Šalatiwara, no texto de Anitta, século XVIII a.C.'],[550,'cerca de 550','caixas de carro nos arquivos de Cnossos, fim do século XV a.C. Outra leitura conta 200 a 250 prontos para uso.'],[3500,'3.500','carros hititas em Kadesh, 1274 a.C., somando os 2.500 e 1.000 do poema de Ramsés II. É a versão do adversário, com interesse em exagerar.']].map(e=>`<div><b>${e[1]}</b>${e[2]}<i style="width:${e[0]/35}%"></i></div>`).join('');
+$('src').innerHTML=[
+['Lindner 2020, Antiquity. Datação bayesiana de Kamennyj Ambar-5','https://www.cambridge.org/core/journals/antiquity/article/chariots-in-the-eurasian-steppe-a-bayesian-approach-to-the-emergence-of-horsedrawn-transport-in-the-early-second-millennium-bc/C4FDF8C5E7D1D20A28BEB7F6C50A9AF4'],
+['Chechushkov e Epimakhov 2018, Journal of World Prehistory. Bitola e contexto social','https://link.springer.com/article/10.1007/s10963-018-9124-0'],
+['Librado et al. 2021, Nature. Origem e difusão do cavalo doméstico','https://pmc.ncbi.nlm.nih.gov/articles/PMC8550961'],
+['Librado et al. 2024, Nature. Mobilidade a cavalo desde c. 2200 a.C.','https://www.nature.com/articles/s41586-024-07597-5'],
+['Anthony e Ringe 2015. Vocabulário da roda e pátria indo-europeia','https://people.umass.edu/sharris/in/handouts/AnthonyRingePIEHOmeland.pdf'],
+['Maran e Van de Moortel 2014, AJA. A peça de freio de Mitrou','https://mitrou.utk.edu/wp-content/uploads/sites/34/2018/09/2014-Maran-Van-de-Moortel-bridle-piece-aja.118.4.0529.pdf'],
+['Pinheiro 2011, Res Antiquitatis. Origem e difusão do carro de guerra','https://revistas.fcsh.unl.pt/res/article/download/573/490/2333'],
+['Discover Magazine. Raios de Sintashta segundo David Anthony (secundária)','https://www.discovermagazine.com/chariot-racers-of-the-steppes-11797'],
+['Beginnings of chariot warfare in Anatolia. O texto de Anitta','https://ebrary.net/32235/political_science/chariot_warfare_anatolia'],
+['Wilson. The Texts of the Battle of Kadesh','https://www.journals.uchicago.edu/doi/pdfplus/10.1086/370157'],
+['Linear B Lexicon for the Construction of Mycenaean Chariots','https://www.researchgate.net/publication/347270518_LINEAR_B_LEXICON_FOR_THE_CONSTRUCTION_OF_MYCENAEAN_CHARIOTS'],
+['Indo-Aryan superstrate in Mitanni, Wikipedia (secundária)','https://en.wikipedia.org/wiki/Indo-Aryan_superstrate_in_Mitanni'],
+['Hoffmeier. The Evolving Chariot Wheel in the 18th Dynasty','https://drmsh.com/PaleoBabble/HoffmeierObservationsEvolvingChariotWheelinEgypt.pdf'],
+['Chariots of Tutankhamun, Wikipedia (secundária)','https://en.wikipedia.org/wiki/Chariots_of_Tutankhamun'],
+['The evolution of the double-horse chariots, FME Transactions. Medidas de Anyang e Lchashen (secundária)','https://www.mas.bg.ac.rs/_media/istrazivanje/fme/vol44/3/2_tghondros_et_al.pdf'],
+['From Chariot to Carriage, Sino-Platonic Papers 344','https://sino-platonic.org/complete/spp344_chariot_to_carriage_in_ancient_china.pdf'],
+['Three chariots and charioteers as rock art, Adoranten 2015','https://www.rockartscandinavia.com/images/articles/a15varberg.pdf'],
+['The King’s Grave (Kivik), Wikipedia (secundária)','https://en.wikipedia.org/wiki/The_King%27s_Grave'],
+['Resenha de Drews, The End of the Bronze Age, Bryn Mawr Classical Review','https://bmcr.brynmawr.edu/1994/1994.01.09/'],
+['Archer 2010. Carros e cavalaria na Assíria','https://oracc.museum.upenn.edu/saao/aebp/downloads/archer_ancient_warfare_2010.pdf'],
+['Chariot, Wikipedia. Resumo do debate Littauer, Crouwel, Raulwing e Burmeister (secundária)','https://en.wikipedia.org/wiki/Chariot']].map(x=>`<li><a href="${x[1]}">${x[0]}</a></li>`).join('');
+for(const c of document.querySelectorAll('.stack td'))c.dataset.l=['Pergunta','Uma leitura','A outra'][c.cellIndex];
+}</script></body></html>

@@ -1,0 +1,12 @@
+partdown 3
+part "Montante" {
+  material "Ash" (density: 680 kg/m3)
+  color "#cf9f5c"
+  made by turn
+  or made by carve
+  or made by cnc_router
+  // Haste que liga o quadro ao corrimão
+  sketch half on xz { outline = path([0, -19 mm], line([7 mm, -19 mm]), line([7 mm, 0]), line([10 mm, 0]), line([10 mm, 265 mm]), line([7 mm, 265 mm]), line([7 mm, 274 mm]), line([0, 274 mm])) }
+  post = revolve(half, axis: y)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

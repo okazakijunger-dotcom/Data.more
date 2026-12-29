@@ -1,0 +1,15 @@
+partdown 3
+part "Forquilha do jugo" {
+  material "Birch" (density: 640 kg/m3)
+  color "#bd8547"
+  made by saw then "steam bending"
+  or made by cnc_router, material "Birch plywood" (density: 680 kg/m3)
+  or made by carve
+  // Abraça o pescoço do cavalo; as pontas viram para fora
+  fork = tube(along: spline([[-262 mm, 0, -268 mm], [-212 mm, 0, -284 mm], [-168 mm, 0, -236 mm], [-120 mm, 0, -148 mm], [-64 mm, 0, -66 mm], [0 mm, 0, -39.5 mm], [64 mm, 0, -66 mm], [120 mm, 0, -148 mm], [168 mm, 0, -236 mm], [212 mm, 0, -284 mm], [262 mm, 0, -268 mm]]), d: 30 mm)
+  soft_ends = fillet(edges(fork.start + fork.end), 9 mm)
+  // Espiga que atravessa o jugo
+  sketch stem_plan on xy(-42 mm) { outline = circle(d: 20 mm) }
+  stem = extrude(stem_plan, 86 mm)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

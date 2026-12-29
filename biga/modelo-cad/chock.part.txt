@@ -1,0 +1,15 @@
+partdown 3
+part "Calço" {
+  material "Ash" (density: 680 kg/m3)
+  color "#cf9f5c"
+  made by turn
+  or made by carve
+  or made by cnc_router
+  // Bloco que apoia o quadro sobre o eixo
+  sketch plan on yz {
+    block = path([-60 mm, 0], line([-60 mm, -44 mm]), line([-42 mm, -80 mm]), line([42 mm, -80 mm]), line([60 mm, -44 mm]), line([60 mm, 0]))
+    outline = block - circle(d: 60 mm, center: [0, -85 mm])
+  }
+  chock = extrude(plan, 36 mm, both: true)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

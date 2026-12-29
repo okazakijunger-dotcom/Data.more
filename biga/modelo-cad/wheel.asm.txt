@@ -1,0 +1,16 @@
+partdown 3
+assembly "Roda" {
+  use hub = part("hub.part")
+  use bands = part("hub_band.part")
+  use bands_back = part("hub_band.part")
+  use spokes = part("spoke.part", copies: 10)
+  use rim = part("rim.part")
+  use rim_lash = part("rim_lash.part", copies: 2)
+  use tyre = part("tyre.part")
+  joint band_seat = fixed(hub.mid, bands.mid, same_way: true)
+  joint band_back_seat = fixed(hub.mid, bands_back.flipped, same_way: true)
+  joint spoke_seats = fixed(hub.seats, spokes.foot, same_way: true)
+  joint rim_seat = fixed(hub.mid, rim.mid, same_way: true)
+  joint lash_seat = fixed(rim.joins, rim_lash.mid, same_way: true)
+  joint tyre_seat = fixed(rim.mid, tyre.mid, same_way: true)
+}

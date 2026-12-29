@@ -1,0 +1,12 @@
+partdown 3
+part "Remate de chifre" {
+  material "Antler" (density: 1700 kg/m3)
+  color "#f3ead3"
+  made by carve
+  or made by turn
+  or made by print(process: "SLS"), material "PA12"
+  // Trava a espiga da forquilha por cima do jugo
+  sketch half on xz { outline = path([10 mm, 26 mm], line([22 mm, 26 mm]), line([22 mm, 31 mm]), line([15 mm, 37 mm]), arc([0, 78 mm], through: [21 mm, 60 mm]), line([0, 44.5 mm]), line([10 mm, 44.5 mm])) }
+  knob = revolve(half, axis: y)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

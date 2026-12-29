@@ -1,0 +1,11 @@
+partdown 3
+part "Arruela de couro" {
+  material "Rawhide" (density: 1100 kg/m3)
+  color "#eadcbd"
+  made by cut then sew
+  or made by cut, material "Leather" (density: 950 kg/m3)
+  // Evita que o cubo raspe na madeira
+  sketch plan on xy { outline = circle(d: 92 mm) - circle(d: 51 mm) }
+  washer = extrude(plan, 7 mm, both: true)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

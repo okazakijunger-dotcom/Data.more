@@ -1,0 +1,12 @@
+partdown 3
+part "Cavilha de chifre" {
+  material "Antler" (density: 1700 kg/m3)
+  color "#f3ead3"
+  made by carve
+  or made by turn
+  or made by print(process: "SLS"), material "PA12"
+  // Atravessa a ponta do eixo e segura a roda
+  sketch half on xz { outline = path([0, -44 mm], line([4 mm, -44 mm]), line([6 mm, -36 mm]), line([6 mm, 26 mm]), line([11 mm, 29 mm]), arc([5 mm, 48 mm], through: [12 mm, 41 mm]), line([0, 50 mm])) }
+  pin = revolve(half, axis: y)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

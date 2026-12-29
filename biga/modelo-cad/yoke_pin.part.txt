@@ -1,0 +1,12 @@
+partdown 3
+part "Cavilha do jugo" {
+  material "Antler" (density: 1700 kg/m3)
+  color "#f3ead3"
+  made by carve
+  or made by turn
+  or made by print(process: "SLS"), material "PA12"
+  // Impede que o jugo escorregue na lança
+  sketch half on xz { outline = path([0, -78 mm], line([5 mm, -78 mm]), line([7 mm, -72 mm]), line([7 mm, 24 mm]), line([13 mm, 27 mm]), arc([0, 44 mm], through: [11 mm, 38 mm])) }
+  pin = revolve(half, axis: y)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

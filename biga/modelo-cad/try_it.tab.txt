@@ -1,0 +1,257 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.162",
+ "physics": 8,
+ "result": "simulated",
+ "place": "meadow",
+ "materials": {
+  "Rawhide": {
+   "like": "leather"
+  },
+  "Antler": {
+   "like": "wood"
+  },
+  "Birch": {
+   "like": "wood"
+  }
+ },
+ "design": {
+  "loose": [
+   "stand"
+  ],
+  "standIns": {
+   "stand": [
+    {
+     "box": [
+      "760 mm",
+      "80 mm",
+      "36 mm"
+     ],
+     "at": [
+      0,
+      "-2520 mm",
+      "18 mm"
+     ]
+    },
+    {
+     "box": [
+      "80 mm",
+      "620 mm",
+      "36 mm"
+     ],
+     "at": [
+      0,
+      "-2520 mm",
+      "18 mm"
+     ]
+    },
+    {
+     "box": [
+      "50 mm",
+      "50 mm",
+      "1310 mm"
+     ],
+     "at": [
+      0,
+      "-2520 mm",
+      "691 mm"
+     ]
+    }
+   ],
+   "saddle_right": [],
+   "saddle_left": [],
+   "finial_right": [],
+   "finial_left": [],
+   "yoke": [],
+   "yoke_lash": [],
+   "yoke_pin": []
+  }
+ },
+ "joints": {
+  "roll_right": {
+   "start": 0,
+   "sound": "plain"
+  },
+  "roll_left": {
+   "start": 0,
+   "sound": "plain"
+  }
+ },
+ "actors": {
+  "egua": {
+   "model": "horse",
+   "at": [
+    "-1400 mm",
+    "-900 mm",
+    0
+   ],
+   "facing": "-90 deg",
+   "size": 0.85
+  },
+  "cavalo": {
+   "model": "horse",
+   "at": [
+    "1400 mm",
+    "-900 mm",
+    0
+   ],
+   "facing": "-90 deg",
+   "size": 0.85
+  },
+  "auriga": {
+   "model": "man",
+   "at": [
+    "-2100 mm",
+    "1500 mm",
+    0
+   ],
+   "facing": "-60 deg"
+  }
+ },
+ "camera": {
+  "from": [
+   "-56 deg",
+   "9 deg"
+  ],
+  "at": [
+   0,
+   "-1300 mm",
+   "850 mm"
+  ],
+  "span": "6400 mm"
+ },
+ "scenes": [
+  {
+   "title": "Partir a passo",
+   "duration": "13 s",
+   "expect": [
+    "travel of design over 4 m",
+    "design stays upright"
+   ],
+   "inputs": [
+    "1260 mm <= axle.track <= 1480 mm",
+    "1220 mm <= yoke.zmax <= 1600 mm"
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.5 s",
+     "carry": "design",
+     "to": [
+      0,
+      0,
+      0
+     ],
+     "lift": 0,
+     "hand": false,
+     "hold": "999 s",
+     "button": "Atrelar e partir",
+     "restarts": true
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.4 s",
+     "carry": "stand",
+     "to": [
+      "2700 mm",
+      "-600 mm",
+      0
+     ],
+     "lift": 0,
+     "hand": false
+    },
+    {
+     "t": "1.8 s",
+     "for": "3 s",
+     "actor": "egua",
+     "to": [
+      "-400 mm",
+      "-2350 mm",
+      0
+     ],
+     "facing": "-90 deg"
+    },
+    {
+     "t": "1.8 s",
+     "for": "3 s",
+     "actor": "cavalo",
+     "to": [
+      "400 mm",
+      "-2350 mm",
+      0
+     ],
+     "facing": "-90 deg"
+    },
+    {
+     "t": "2 s",
+     "for": "2 s",
+     "actor": "auriga",
+     "to": [
+      "-1300 mm",
+      "700 mm",
+      0
+     ],
+     "facing": "-90 deg"
+    },
+    {
+     "t": "6 s",
+     "for": "6 s",
+     "carry": "design",
+     "to": [
+      0,
+      "-6000 mm",
+      0
+     ],
+     "lift": 0,
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "6 s",
+     "for": "6 s",
+     "actor": "egua",
+     "to": [
+      "-400 mm",
+      "-8350 mm",
+      0
+     ],
+     "facing": "-90 deg"
+    },
+    {
+     "t": "6 s",
+     "for": "6 s",
+     "actor": "cavalo",
+     "to": [
+      "400 mm",
+      "-8350 mm",
+      0
+     ],
+     "facing": "-90 deg"
+    },
+    {
+     "t": "6 s",
+     "for": "6 s",
+     "actor": "auriga",
+     "to": [
+      "-1300 mm",
+      "-5300 mm",
+      0
+     ],
+     "facing": "-90 deg"
+    },
+    {
+     "t": "6 s",
+     "for": "6 s",
+     "camera": {
+      "at": [
+       0,
+       "-7300 mm",
+       "850 mm"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

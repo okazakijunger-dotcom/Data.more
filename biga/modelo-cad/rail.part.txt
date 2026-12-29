@@ -1,0 +1,21 @@
+partdown 3
+part "Corrimão" {
+  material "Birch" (density: 640 kg/m3)
+  color "#bd8547"
+  made by saw then "steam bending"
+  or made by cnc_router, material "Birch plywood" (density: 680 kg/m3)
+  or made by carve
+  // Arco superior, curvado em volta da frente
+  hoop = tube(along: [[462 mm, 0, 900 mm], [462 mm, -362 mm, 900 mm], [-462 mm, -362 mm, 900 mm], [-462 mm, 0, 900 mm]], d: 28 mm, bend: 281.9 mm)
+  // Pernas que descem até o quadro
+  leg = tube(along: [[462 mm, 0, 900 mm], [462 mm, 170 mm, 900 mm], [462 mm, 227 mm, 611 mm]], d: 28 mm, bend: 80 mm)
+  other_leg = mirror(leg, across: yz)
+  foot_trim = cut(below: xy(621 mm))
+  sketch peg_plan on xy(600 mm) { outline = circle(d: 20 mm, center: [462 mm, 225 mm]) }
+  peg = extrude(peg_plan, 40 mm)
+  other_peg = mirror(peg, across: yz)
+  // Encaixes dos montantes, por baixo
+  frame under = place(origin: [0, 0, 885 mm], z: [0, 0, -1], x: [1, 0, 0])
+  post_holes = hole(under, at: [[462.00 mm, -90.00 mm], [462.00 mm, 80.00 mm], [379.40 mm, 279.40 mm], [120.00 mm, 362.00 mm], [-120.00 mm, 362.00 mm], [-379.40 mm, 279.40 mm], [-462.00 mm, 80.00 mm], [-462.00 mm, -90.00 mm]], d: 14 mm, depth: 11 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

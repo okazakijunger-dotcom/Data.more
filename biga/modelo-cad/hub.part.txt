@@ -1,0 +1,19 @@
+partdown 3
+part "Cubo" {
+  material "Birch" (density: 640 kg/m3)
+  color "#bd8547"
+  made by turn
+  or made by carve
+  or made by cnc_router
+  param spokes: count = 10 in 8..12 "Raios"
+  param belt_r = 75 mm in 75..75 mm "Raio do cubo"
+  // Corpo torneado em forma de barril
+  sketch half on xz { outline = path([25.5 mm, -120 mm], line([50 mm, -120 mm]), line([50 mm, -95 mm]), line([57 mm, -91 mm]), spline([[63 mm, -70 mm], [71 mm, -48 mm], [75 mm, -28 mm]], smooth: end), line([75 mm, 28 mm]), spline([[71 mm, 48 mm], [63 mm, 70 mm], [57 mm, 91 mm]], smooth: start), line([50 mm, 95 mm]), line([50 mm, 120 mm]), line([25.5 mm, 120 mm])) }
+  body = revolve(half, axis: y)
+  // Encaixes dos raios
+  sketch socket_plan on place(origin: [76 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0]) { outline = circle(d: 22 mm) }
+  socket = cut(socket_plan, depth: 31 mm)
+  sockets = spin(socket, count: spokes, about: z)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seats = spin(place(origin: [belt_r, 0, 0], z: [1, 0, 0], x: [0, 0, 1]), count: spokes, about: z)
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Pneu de couro" {
+  material "Rawhide" (density: 1100 kg/m3)
+  color "#eadcbd"
+  made by cut then sew
+  or made by cut, material "Leather" (density: 950 kg/m3)
+  // Couro cru costurado em volta do aro
+  sketch section on xz { outline = path([464 mm, 22 mm], line([487 mm, 22 mm]), line([487 mm, -22 mm]), line([464 mm, -22 mm]), line([464 mm, -26 mm]), line([492 mm, -26 mm]), arc([500 mm, -16 mm], through: [497.5 mm, -22.5 mm]), line([500 mm, 16 mm]), arc([492 mm, 26 mm], through: [497.5 mm, 22.5 mm]), line([464 mm, 26 mm])) }
+  tyre = revolve(section, axis: y)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

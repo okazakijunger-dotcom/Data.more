@@ -1,0 +1,36 @@
+partdown 3
+part "Eixo" {
+  material "Ash" (density: 680 kg/m3)
+  color "#cf9f5c"
+  made by turn
+  or made by carve
+  or made by cnc_router
+
+  // why: a bitola de 1360 mm segue a média de 136 ± 12 cm medida nos achados
+  param track = 1360 mm in 1260..1480 mm "Bitola"
+  param beam_d = 60 mm in 60..60 mm "Diâmetro da viga"
+  param journal_d = 50 mm in 44..50 mm "Diâmetro da ponta"
+  let shoulder = track / 2 - 128 mm
+  let tip = track / 2 + 180 mm
+
+  // Viga central, que recebe a lança e os calços
+  sketch beam_plan on yz { outline = circle(d: beam_d, center: [0, 500 mm]) }
+  beam = extrude(beam_plan, 2 * shoulder, both: true)
+  // Pontas mais finas, onde as rodas giram
+  sketch journal_plan on yz { outline = circle(d: journal_d, center: [0, 500 mm]) }
+  journals = extrude(journal_plan, 2 * tip, both: true)
+  soft_tips = fillet(edges(journals.left + journals.right), 6 mm)
+  // Furos das cavilhas que seguram as rodas
+  frame pin_place = place(origin: [0, 0, 540 mm], z: [0, 0, 1], x: [1, 0, 0])
+  pin_holes = hole(pin_place, at: [[track / 2 + 141 mm, 0], [-track / 2 - 141 mm, 0]], d: 12 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame wheel_right = place(origin: [track / 2, 0, 500 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame wheel_left = place(origin: [-track / 2, 0, 500 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame pin_right = place(origin: [track / 2 + 141 mm, 0, 500 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_left = place(origin: [-track / 2 - 141 mm, 0, 500 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame washer_a = place(origin: [track / 2 - 124 mm, 0, 500 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame washer_b = place(origin: [track / 2 + 124 mm, 0, 500 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame washer_c = place(origin: [-track / 2 + 124 mm, 0, 500 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame washer_d = place(origin: [-track / 2 - 124 mm, 0, 500 mm], z: [1, 0, 0], x: [0, 0, 1])
+}

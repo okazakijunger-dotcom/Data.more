@@ -1,0 +1,27 @@
+partdown 3
+part "Quadro do piso" {
+  material "Birch" (density: 640 kg/m3)
+  color "#bd8547"
+  made by saw then "steam bending"
+  or made by cnc_router, material "Birch plywood" (density: 680 kg/m3)
+  or made by carve
+  // Arco em D, de madeira curvada a vapor
+  sketch plan on xy(585 mm) {
+    middle = rect(924 mm, 604 mm, center: [0, -60 mm], corner: [282 mm, 282 mm, 22 mm, 22 mm])
+    outline = offset(middle, 18 mm) - offset(middle, -18 mm)
+  }
+  hoop = extrude(plan, 36 mm)
+  soft_outside = fillet(edges(hoop.top + hoop.bottom, hoop.sides, convex), 4 mm)
+  // Encaixes dos montantes
+  post_holes = hole(hoop.top, at: [[462.00 mm, 90.00 mm], [462.00 mm, -80.00 mm], [379.40 mm, -279.40 mm], [120.00 mm, -362.00 mm], [-120.00 mm, -362.00 mm], [-379.40 mm, -279.40 mm], [-462.00 mm, -80.00 mm], [-462.00 mm, 90.00 mm]], d: 14 mm, depth: 20 mm)
+  // Encaixes das pernas do corrimão
+  leg_holes = hole(hoop.top, at: [[462 mm, 225 mm], [-462 mm, 225 mm]], d: 20 mm, depth: 22 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame posts = axis(post_holes, at: hoop.top)
+  frame front_lash = place(origin: [0, -362 mm, 603 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame rear_lash = place(origin: [0, 242 mm, 603 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame right_lash = place(origin: [462 mm, 0, 603 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame left_lash = place(origin: [-462 mm, 0, 603 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame right_chock = place(origin: [462 mm, 0, 585 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame left_chock = place(origin: [-462 mm, 0, 585 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

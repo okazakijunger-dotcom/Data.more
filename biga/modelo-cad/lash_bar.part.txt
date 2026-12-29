@@ -1,0 +1,23 @@
+partdown 3
+part "Amarração do quadro" {
+  material "Rawhide" (density: 1100 kg/m3)
+  color "#eadcbd"
+  made by cut then sew
+  or made by cut, material "Leather" (density: 950 kg/m3)
+  param drop = 48 mm in 48..103 mm "Distância entre os centros"
+  param low_r = 30 mm in 30..30 mm "Raio da peça de baixo"
+  param t = 4 mm in 3..5 mm "Espessura"
+  param strip = 14 mm in 10..14 mm "Largura da tira"
+  // Tiras por cima do quadro
+  sketch over_plan on yz(low_r) { outline = rect(36 mm + 2 * t, 18 mm + t + drop, center: [0, (18 mm + t - drop) / 2], corner: [0.5 mm, 0.5 mm, 5 mm, 5 mm]) - rect(36 mm, 18 mm + drop, center: [0, (18 mm - drop) / 2]) }
+  over = extrude(over_plan, strip)
+  over_twin = mirror(over, across: yz)
+  // Tiras por baixo da peça redonda
+  sketch under_plan on xz(18 mm) {
+    ring_shape = circle(r: low_r + t, center: [0, -drop]) + rect(2 * low_r + 2 * t, 38 mm, center: [0, -drop + 19 mm])
+    outline = ring_shape - circle(r: low_r, center: [0, -drop]) - rect(2 * low_r, 50 mm, center: [0, -drop + 25 mm])
+  }
+  under = extrude(under_plan, strip)
+  under_twin = mirror(under, across: xz)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

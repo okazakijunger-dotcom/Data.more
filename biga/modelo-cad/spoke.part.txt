@@ -1,0 +1,16 @@
+partdown 3
+part "Raio" {
+  material "Ash" (density: 680 kg/m3)
+  color "#cf9f5c"
+  made by turn
+  or made by carve
+  or made by cnc_router
+  // Espiga, corpo afinado e espiga da ponta
+  sketch half on xz { outline = path([0, -30 mm], line([11 mm, -30 mm]), line([11 mm, 0]), line([17 mm, 0]), spline([[17.5 mm, 60 mm], [15 mm, 200 mm], [13 mm, 361.2 mm]]), line([11 mm, 361.2 mm]), line([11 mm, 391.5 mm]), line([0, 391.5 mm])) }
+  body = revolve(half, axis: y)
+  // Anel pintado de ocre
+  sketch ring_plan on xy(62 mm) { outline = circle(d: 37 mm) }
+  ring = extrude(ring_plan, 16 mm)
+  color ring.sides "#a53a22"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Amarração do aro" {
+  material "Rawhide" (density: 1100 kg/m3)
+  color "#eadcbd"
+  made by cut then sew
+  or made by cut, material "Leather" (density: 950 kg/m3)
+  // Tira de couro cru que fecha a emenda das duas metades
+  sketch section on place(origin: [0, 0, 0], z: [sin(14.5 deg), -cos(14.5 deg), 0], x: [cos(14.5 deg), sin(14.5 deg), 0]) { outline = rect(53 mm, 44 mm, center: [460.5 mm, 0]) - rect(44 mm, 38 mm, center: [462 mm, 0]) }
+  lash = revolve(section, axis: y, angle: 7 deg)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
