@@ -1,0 +1,20 @@
+partdown 3
+part "Machado de brinquedo (Sintashta, c. 2000 a.C.)" {
+  material "PLA"
+  color "#b98549"
+  made by print(walls: 4, infill: 40, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // why: bloco maciço de 7 mm e bordas redondas; sem fio nem furo de cabo
+  sketch rod_plan on xy(66 mm) { rod = circle(d: 4.6 mm, center: [28 mm, -16 mm]) }
+  rod = extrude(rod_plan, 50 mm)
+  soft_foot = fillet(edges(rod.bottom), 1.6 mm)
+  sketch head_plan on xz(16 mm) { head = polygon([[21 mm, 109 mm], [32 mm, 108.5 mm], [43 mm, 104.5 mm], [43 mm, 123.5 mm], [32 mm, 119.5 mm], [21 mm, 119 mm]], corner: 3 mm) }
+  head = extrude(head_plan, 7 mm, both: true)
+  soft_head = fillet(edges(head.start + head.end), 2.6 mm)
+  color head.sides "#b87333"
+  color head.start "#b87333"
+  color head.end "#b87333"
+  color soft_head "#b87333"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

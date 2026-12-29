@@ -1,0 +1,26 @@
+partdown 3
+part "Biga: jugo com forquilhas (Sintashta, c. 2000 a.C.)" {
+  material "PLA"
+  color "#bd8547"
+  made by print(walls: 4, infill: 40, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // Barra em asa de gaivota
+  bar = tube(along: spline([[-47 mm, 0, 7 mm], [-40 mm, 0, 2.6 mm], [-29 mm, 0, 1.6 mm], [-15 mm, 0, 2.6 mm], [-5 mm, 0, 0.2 mm], [0, 0, 0], [5 mm, 0, 0.2 mm], [15 mm, 0, 2.6 mm], [29 mm, 0, 1.6 mm], [40 mm, 0, 2.6 mm], [47 mm, 0, 7 mm]]), d: 5.6 mm)
+  soft_ends = fillet(edges(bar.start + bar.end), 2 mm)
+  // Forquilhas que abraçariam o pescoço dos cavalos
+  fork_right = tube(along: spline([[7.2 mm, 0, -22.3 mm], [11.3 mm, 0, -23.7 mm], [15 mm, 0, -19.7 mm], [19 mm, 0, -12.3 mm], [23.7 mm, 0, -5.5 mm], [29 mm, 0, -2 mm], [34.3 mm, 0, -5.5 mm], [39 mm, 0, -12.3 mm], [43 mm, 0, -19.7 mm], [46.7 mm, 0, -23.7 mm], [50.8 mm, 0, -22.3 mm]]), d: 3.6 mm)
+  fork_left = tube(along: spline([[-50.8 mm, 0, -22.3 mm], [-46.7 mm, 0, -23.7 mm], [-43 mm, 0, -19.7 mm], [-39 mm, 0, -12.3 mm], [-34.3 mm, 0, -5.5 mm], [-29 mm, 0, -2 mm], [-23.7 mm, 0, -5.5 mm], [-19 mm, 0, -12.3 mm], [-15 mm, 0, -19.7 mm], [-11.3 mm, 0, -23.7 mm], [-7.2 mm, 0, -22.3 mm]]), d: 3.6 mm)
+  // Olhal no meio, por onde passa a lança do carro
+  sketch eye_plan on xz { eye = circle(d: 11 mm) }
+  eye = extrude(eye_plan, 10 mm, both: true)
+  sketch eye_hole_plan on xz { opening = circle(d: 5.9 mm) }
+  eye_hole = cut(eye_hole_plan)
+  // Apoios dos dois discos
+  sketch pads_plan on xz { pads = repeat(circle(d: 9 mm), at: [[14.5 mm, 2.6 mm], [-14.5 mm, 2.6 mm]]) }
+  pads = extrude(pads_plan, 4 mm)
+  peg_holes = hole(pads.front, at: [[14.5 mm, 2.6 mm], [-14.5 mm, 2.6 mm]], d: 3.4 mm, depth: 4 mm)
+  frame disc_right = place(origin: [14.5 mm, -4 mm, 2.6 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame disc_left = place(origin: [-14.5 mm, -4 mm, 2.6 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

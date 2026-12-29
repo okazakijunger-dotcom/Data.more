@@ -1,0 +1,20 @@
+{
+ "title": "Try it", "show": "world", "format": "4.162", "physics": 8, "result": "simulated", "place": "desk",
+ "design": {"at": [0, 0, "18.5 mm"]},
+ "props": {
+  "prato": {"shapes": [{"cylinder": ["base.xsize + 30 mm", "14 mm"], "at": [0, 0, "11 mm"], "color": "#7a4a2a"}, {"cylinder": ["150 mm", "4 mm"], "at": [0, 0, "2 mm"], "color": "#4d2e1a"}], "material": "Oak", "fixed": true},
+  "mug": {"model": "mug", "at": ["-270 mm", "70 mm", 0]},
+  "book": {"model": "book", "at": ["290 mm", "80 mm", 0], "turn": [0, 0, "12 deg"]}
+ },
+ "camera": {"from": ["-20 deg", "11 deg"], "at": [0, 0, "95 mm"], "span": "400 mm"},
+ "scenes": [{
+  "title": "Ver de perto", "duration": "17 s", "expect": ["design on prato", "design stays upright"], "inputs": ["all.zmax <= 220 mm", "base.ysize <= 230 mm"],
+  "steps": [
+   {"t": "0.5 s", "for": "3 s", "carry": "design", "to": [0, 0, "18.6 mm"], "turn": [0, 0, "120 deg"], "lift": 0, "hand": false, "hold": "0.1 s", "button": "Dar a volta"},
+   {"t": "3.5 s", "for": "3 s", "carry": "design", "to": [0, 0, "18.6 mm"], "turn": [0, 0, "240 deg"], "lift": 0, "hand": false, "hold": "0.1 s"},
+   {"t": "6.5 s", "for": "3 s", "carry": "design", "to": [0, 0, "18.6 mm"], "turn": [0, 0, "360 deg"], "lift": 0, "hand": false},
+   {"t": "10.5 s", "for": "2 s", "camera": {"from": ["-12 deg", "8 deg"], "at": ["-8 mm", "-58 mm", "135 mm"], "span": "190 mm"}, "button": "Ver o auriga"},
+   {"t": "14 s", "for": "2 s", "camera": {"from": ["78 deg", "16 deg"], "at": ["30 mm", "10 mm", "85 mm"], "span": "320 mm"}, "button": "Ver a biga"}
+  ]
+ }]
+}

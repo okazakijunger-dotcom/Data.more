@@ -1,0 +1,15 @@
+partdown 3
+part "Cinto de placas: couro (sacas, 1º milênio a.C.)" {
+  material "PLA"
+  color "#5b3a22"
+  made by print(walls: 3, infill: 15, layer: 0.12 mm, multicolor: true, piece: "auriga")
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // Faixa de couro na cintura
+  band = sculpt([
+    limb([[13.6 mm, 0.3 mm, 82 mm], [12.56 mm, 4.05 mm, 82 mm], [9.62 mm, 7.23 mm, 82 mm], [5.2 mm, 9.35 mm, 82 mm], [0, 10.1 mm, 82 mm], [-5.2 mm, 9.35 mm, 82 mm], [-9.62 mm, 7.23 mm, 82 mm], [-12.56 mm, 4.05 mm, 82 mm], [-13.6 mm, 0.3 mm, 82 mm], [-12.56 mm, -3.45 mm, 82 mm], [-9.62 mm, -6.63 mm, 82 mm], [-5.2 mm, -8.75 mm, 82 mm], [0, -9.5 mm, 82 mm], [5.2 mm, -8.75 mm, 82 mm], [9.62 mm, -6.63 mm, 82 mm], [12.56 mm, -3.45 mm, 82 mm], [13.6 mm, 0.3 mm, 82 mm]], d: [[3.6 mm, 3.6 mm, 6.4 mm]])
+  ], blend: 1 mm, detail: 0.4 mm)
+  // Encaixes das peças vizinhas, para nada se sobrepor
+  for_placas = cut(import: "placas.part")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

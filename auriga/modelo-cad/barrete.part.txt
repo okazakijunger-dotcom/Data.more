@@ -1,0 +1,59 @@
+partdown 3
+part "Barrete frígio (povos iranianos e Frígia, 1º milênio a.C.)" {
+  material "PLA"
+  color "#b5382a"
+  made by print(walls: 3, infill: 15, layer: 0.12 mm, multicolor: true, piece: "auriga")
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // Feltro mole: a ponta cai para a frente e as abas cobrem as orelhas
+  cap = sculpt([
+    limb([[0, 0.5 mm, 127 mm], [0, 1.5 mm, 135 mm], [0, 0.5 mm, 142.5 mm], [0, -5.5 mm, 148.5 mm], [0, -12.5 mm, 147.5 mm], [0, -15.5 mm, 143 mm]], d: [[26 mm, 28 mm, 14 mm], [22 mm, 24 mm, 16 mm], [16.5 mm, 18 mm, 14 mm], 13 mm, 10.5 mm, 7.5 mm]),
+    limb([[10.8 mm, 2 mm, 125 mm], [12 mm, 2.5 mm, 116 mm], [11.2 mm, 1.2 mm, 109 mm]], d: [[5 mm, 11 mm, 10 mm], [4 mm, 10 mm, 8 mm], [3.6 mm, 6 mm, 5 mm]], pair: true),
+    limb([[0, 11 mm, 124 mm], [0, 13 mm, 112 mm]], d: [[21 mm, 7 mm, 10 mm], [20 mm, 4.6 mm, 8 mm]]),
+    limb([[12.6 mm, -1 mm, 126.5 mm], [9 mm, -9.6 mm, 127.3 mm], [0, -13.6 mm, 128 mm], [-9 mm, -9.6 mm, 127.3 mm], [-12.6 mm, -1 mm, 126.5 mm]], d: 3.6 mm, blend: 1 mm),
+    raise(limb([[-9 mm, -7 mm, 139 mm], [0, -10.5 mm, 138 mm], [9 mm, -7 mm, 139 mm]], d: 1.6 mm), by: -0.7 mm, blend: 1.2 mm),
+    raise(limb([[-9 mm, 4 mm, 143 mm], [-4 mm, -7 mm, 143.6 mm], [4 mm, -8 mm, 143.6 mm], [9 mm, 4 mm, 143 mm]], d: 1.6 mm), by: -0.7 mm, blend: 1.2 mm),
+    raise(limb([[-7 mm, 1 mm, 149 mm], [-6 mm, -5 mm, 145 mm], [0, -9 mm, 141.5 mm], [6 mm, -5 mm, 145 mm], [7 mm, 1 mm, 149 mm]], d: 1.4 mm), by: -0.6 mm, blend: 1.2 mm),
+    cut(group([
+      limb([[0, 0, 103 mm], [0, 0, 97 mm], [0, 0, 84 mm], [0, 0.6 mm, 72 mm], [0, 1 mm, 58 mm], [0, 1 mm, 46 mm]], d: [[27 mm, 16 mm, 12 mm], [33 mm, 20.5 mm, 14 mm], [26 mm, 18.5 mm, 14 mm], [30 mm, 22 mm, 14 mm], [37 mm, 28 mm, 14 mm], [43 mm, 33 mm, 14 mm]]),
+      ball([15 mm, 0.3 mm, 101 mm], d: [15 mm, 14 mm, 13 mm], pair: true),
+      limb([[0, 1 mm, 104 mm], [0, 0.5 mm, 108 mm]], d: [14.5 mm, 13.5 mm], blend: 2 mm),
+      limb([[-16 mm, 0.5 mm, 101 mm], [-28 mm, 5 mm, 85 mm]], d: [14.5 mm, 12 mm]),
+      limb([[-28 mm, 5 mm, 85 mm], [-32.2 mm, -2.6 mm, 94.2 mm]], d: [12 mm, 11.2 mm], blend: 2 mm),
+      limb([[16 mm, 0.5 mm, 101 mm], [27.5 mm, 5 mm, 85 mm]], d: [14.5 mm, 12 mm]),
+      limb([[27.5 mm, 5 mm, 85 mm], [28 mm, -6.5 mm, 86.3 mm]], d: [12 mm, 11.2 mm], blend: 2 mm),
+      raise(limb([[-12.64 mm, -4.5 mm, 77 mm], [-15.16 mm, -5.5 mm, 64 mm], [-18.62 mm, -7.2 mm, 48 mm]], d: [2 mm, 3 mm, 4.2 mm]), by: -0.9 mm, blend: 2 mm),
+      raise(limb([[-8.37 mm, -7.88 mm, 77 mm], [-10.04 mm, -9.65 mm, 64 mm], [-12.33 mm, -12.43 mm, 48 mm]], d: [2 mm, 3 mm, 4.2 mm]), by: -1 mm, blend: 2 mm),
+      raise(limb([[-3.53 mm, -9.49 mm, 77 mm], [-4.23 mm, -11.61 mm, 64 mm], [-5.2 mm, -14.91 mm, 48 mm]], d: [2 mm, 3 mm, 4.2 mm]), by: -0.8 mm, blend: 2 mm),
+      raise(limb([[6.85 mm, -8.56 mm, 77 mm], [8.22 mm, -10.48 mm, 64 mm], [10.09 mm, -13.48 mm, 48 mm]], d: [2 mm, 3 mm, 4.2 mm]), by: -1 mm, blend: 2 mm),
+      raise(limb([[11.5 mm, -5.73 mm, 77 mm], [13.79 mm, -7 mm, 64 mm], [16.94 mm, -9.1 mm, 48 mm]], d: [2 mm, 3 mm, 4.2 mm]), by: -0.9 mm, blend: 2 mm),
+      raise(limb([[14.1 mm, -1.94 mm, 77 mm], [16.9 mm, -2.36 mm, 64 mm], [20.77 mm, -3.24 mm, 48 mm]], d: [2 mm, 3 mm, 4.2 mm]), by: -0.8 mm, blend: 2 mm),
+      raise(limb([[14.1 mm, 3.54 mm, 77 mm], [16.9 mm, 4.36 mm, 64 mm], [20.77 mm, 5.24 mm, 48 mm]], d: [2 mm, 3 mm, 4.2 mm]), by: -1 mm, blend: 2 mm),
+      raise(limb([[11.18 mm, 7.61 mm, 77 mm], [13.41 mm, 9.36 mm, 64 mm], [16.47 mm, 11.54 mm, 48 mm]], d: [2 mm, 3 mm, 4.2 mm]), by: -1 mm, blend: 2 mm),
+      raise(limb([[6.17 mm, 10.41 mm, 77 mm], [7.4 mm, 12.78 mm, 64 mm], [9.09 mm, 15.86 mm, 48 mm]], d: [2 mm, 3 mm, 4.2 mm]), by: -1 mm, blend: 2 mm),
+      raise(limb([[0, 11.4 mm, 77 mm], [0, 14 mm, 64 mm], [0, 17.4 mm, 48 mm]], d: [2 mm, 3 mm, 4.2 mm]), by: -1 mm, blend: 2 mm),
+      raise(limb([[-6.17 mm, 10.41 mm, 77 mm], [-7.4 mm, 12.78 mm, 64 mm], [-9.09 mm, 15.86 mm, 48 mm]], d: [2 mm, 3 mm, 4.2 mm]), by: -1 mm, blend: 2 mm),
+      raise(limb([[-11.18 mm, 7.61 mm, 77 mm], [-13.41 mm, 9.36 mm, 64 mm], [-16.47 mm, 11.54 mm, 48 mm]], d: [2 mm, 3 mm, 4.2 mm]), by: -1 mm, blend: 2 mm),
+      raise(limb([[-14.1 mm, 3.54 mm, 77 mm], [-16.9 mm, 4.36 mm, 64 mm], [-20.77 mm, 5.24 mm, 48 mm]], d: [2 mm, 3 mm, 4.2 mm]), by: -1 mm, blend: 2 mm),
+      raise(limb([[-24 mm, -1.5 mm, 97 mm], [-19.5 mm, -6.5 mm, 93 mm], [-15 mm, -9 mm, 91 mm]], d: 1.6 mm), by: -0.7 mm, blend: 1.4 mm),
+      raise(limb([[24 mm, -1.5 mm, 97 mm], [19.5 mm, -6.5 mm, 93 mm], [15 mm, -9 mm, 91 mm]], d: 1.6 mm), by: -0.7 mm, blend: 1.4 mm),
+      raise(limb([[-33 mm, 0, 86 mm], [-29 mm, -2 mm, 88 mm], [-24 mm, -1 mm, 89 mm]], d: 1.6 mm), by: -0.7 mm, blend: 1.3 mm),
+      raise(limb([[33 mm, 0, 86 mm], [28 mm, -2 mm, 89 mm], [23 mm, -1 mm, 89 mm]], d: 1.6 mm), by: -0.7 mm, blend: 1.3 mm),
+      raise(ball([0, 0, 80 mm], d: 300 mm), by: 0.66 mm, blend: 1 mm),
+      cut(slab(rect(120 mm, 100 mm), 60 mm, on: xy, at: [0, 0, 19.9 mm]), blend: 0.8 mm)
+    ], blend: 4 mm), blend: 0.2 mm),
+    cut(group([
+      ball([0, -0.5 mm, 123 mm], d: [20 mm, 22 mm, 24 mm]),
+      ball([0, -4 mm, 114.5 mm], d: [15 mm, 15 mm, 13 mm]),
+      limb([[0, 1 mm, 98 mm], [0, -0.5 mm, 113 mm]], d: [11.5 mm, 11 mm]),
+      limb([[0, -11.2 mm, 123.5 mm], [0, -14.2 mm, 118.6 mm]], d: [2.6 mm, 4.2 mm], blend: 1.2 mm),
+      ball([1.9 mm, -12.8 mm, 118.2 mm], d: [2.6 mm, 2.6 mm, 2.4 mm], pair: true, blend: 0.8 mm),
+      limb([[1 mm, -11.6 mm, 125 mm], [4.5 mm, -11 mm, 125.4 mm], [8 mm, -7.6 mm, 124.4 mm]], d: [2.6 mm, 2.8 mm, 2.2 mm], pair: true, blend: 1.5 mm),
+      ball([5.2 mm, -8.6 mm, 118 mm], d: [6.5 mm, 5 mm, 5 mm], pair: true, blend: 2 mm),
+      raise(ball([0, 0, 115 mm], d: 200 mm), by: 0.45 mm, blend: 1 mm)
+    ], blend: 4 mm), blend: 0.2 mm)
+  ], blend: 4 mm, detail: 0.5 mm)
+  // Encaixes das peças vizinhas, para nada se sobrepor
+  for_cabelo = cut(import: "cabelo.part")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Arco de brinquedo (Sintashta, c. 2000 a.C.)" {
+  material "PLA"
+  color "#6b4423"
+  made by print(walls: 4, infill: 40, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // why: uma só peça maciça e rígida; sem corda, flechas nem encaixe para elas
+  sketch bow_plan on yz { outline = stroke([-6 mm, 3 mm], spline([[-2 mm, 7 mm], [6 mm, 16 mm], [6.5 mm, 23 mm], [3 mm, 29 mm], [6.5 mm, 35 mm], [6 mm, 42 mm], [-2 mm, 51 mm], [-6 mm, 55 mm]]), width: 5 mm) + circle(d: 5 mm, center: [-6 mm, 3 mm]) + circle(d: 5 mm, center: [-6 mm, 55 mm]) }
+  bow = extrude(bow_plan, 5 mm, both: true)
+  soft = fillet(edges(bow.start + bow.end), 1.6 mm)
+  sketch grip_plan on yz { grip = rect(6.4 mm, 8 mm, center: [3 mm, 29 mm], corner: 1.5 mm) }
+  grip = extrude(grip_plan, 6.4 mm, both: true)
+  color grip "#a53a22"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

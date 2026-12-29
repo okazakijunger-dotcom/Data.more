@@ -1,0 +1,12 @@
+partdown 3
+part "Biga: lança do carro (Sintashta, c. 2000 a.C.)" {
+  material "PLA"
+  color "#cf9f5c"
+  made by print(walls: 4, infill: 40, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // Madeira que liga a caixa ao jugo, encurtada para caber na base
+  pole = tube(along: spline([[0, -14 mm, 41 mm], [0, -24 mm, 41 mm], [0, -34 mm, 41 mm], [0, -46 mm, 42.5 mm], [0, -62 mm, 52 mm], [0, -80 mm, 69 mm], [0, -98 mm, 85 mm], [0, -116 mm, 94.5 mm], [0, -132 mm, 97 mm], [0, -146 mm, 97 mm], [0, -160 mm, 97 mm]]), d: 5.5 mm)
+  soft_end = fillet(edges(pole.end), 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

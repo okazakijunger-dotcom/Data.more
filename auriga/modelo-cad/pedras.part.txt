@@ -1,0 +1,23 @@
+partdown 3
+part "Pedras da estepe" {
+  material "PLA"
+  color "#9a948a"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // Pedras arredondadas; a maior apoia o arco
+  rocks = sculpt([
+    ball([60 mm, -65 mm, 5 mm], d: [24 mm, 20 mm, 30 mm], turn: [4 deg, 8 deg, 10 deg]),
+    ball([72 mm, -60 mm, 2 mm], d: [18 mm, 15 mm, 17 mm]),
+    ball([49 mm, -62 mm, 1 mm], d: [13 mm, 12 mm, 12 mm]),
+    ball([-70 mm, 42 mm, 1 mm], d: [26 mm, 18 mm, 15 mm]),
+    ball([-56 mm, 47 mm, 0], d: [14 mm, 13 mm, 10 mm]),
+    ball([5 mm, 72 mm, 0], d: [20 mm, 13 mm, 10 mm]),
+    raise(ball([60 mm, -62 mm, 5 mm], d: 80 mm), by: 0.8 mm, rough: 6 mm),
+    raise(ball([-60 mm, 45 mm, 0], d: 80 mm), by: 0.8 mm, rough: 6 mm)
+  ], blend: 2 mm, detail: 0.6 mm)
+  sketch floor_plan on xy { all = rect(300 mm, 300 mm) }
+  flat = cut(floor_plan, depth: 40 mm)
+  for_bow = cut(import: "arco.part", origin: place(origin: [-86.2 mm, -41.82 mm, 12.39 mm], z: [0.183159, -0.084972, 0.979404], x: [0.192799, 0.980016, 0.048970]), gap: 0.12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

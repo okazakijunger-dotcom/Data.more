@@ -1,0 +1,20 @@
+partdown 3
+part "Peça de freio em disco (Sintashta, c. 2000 a.C.)" {
+  material "PLA"
+  color "#f1e6cc"
+  made by print(walls: 4, infill: 40, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // rough: ampliada cerca de duas vezes em relação ao resto, para se ver
+  sketch disc_plan on xy { outline = circle(d: 15 mm) }
+  disc = extrude(disc_plan, 3 mm)
+  soft = fillet(edges(disc.top, disc.sides), 1 mm)
+  sketch studs_plan on disc.top { studs = repeat(circle(d: 2.8 mm), at: ring(center: [0, 0], d: 9.4 mm, count: 4, start: 45 deg)) }
+  studs = extrude(studs_plan, 1.4 mm)
+  soft_studs = fillet(edges(studs.end), 0.8 mm)
+  sketch eye_plan on disc.top { eye = circle(d: 4.4 mm) - circle(d: 2.2 mm) }
+  eye = extrude(eye_plan, 1 mm)
+  sketch peg_plan on xy { peg = circle(d: 3 mm) }
+  peg = extrude(peg_plan, 3.6 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

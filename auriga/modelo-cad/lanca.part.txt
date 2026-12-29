@@ -1,0 +1,17 @@
+partdown 3
+part "Lança de brinquedo (Sintashta, c. 2000 a.C.)" {
+  material "PLA"
+  color "#b98549"
+  made by print(walls: 4, infill: 40, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // why: brinquedo maciço de ponta redonda; sem lâmina nem encaixe
+  sketch rod_plan on xy(-3 mm) { rod = circle(d: 4.6 mm, center: [-34 mm, -8 mm]) }
+  rod = extrude(rod_plan, 152 mm)
+  frame tip_place = place(origin: [-34 mm, -8 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch tip_plan on tip_place { half = path([0, 143 mm], arc([5 mm, 148 mm], center: [0, 148 mm], way: ccw), line([5 mm, 152 mm]), arc([0, 157 mm], center: [0, 152 mm], way: ccw)) }
+  tip = revolve(tip_plan, axis: y)
+  soft_foot = fillet(edges(rod.bottom), 0.8 mm)
+  color tip.sides "#b87333"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Biga: aro de couro cru (Sintashta, c. 2000 a.C.)" {
+  material "PLA"
+  color "#eadcbd"
+  made by print(walls: 4, infill: 40, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  sketch tyre_plan on xy { outline = circle(d: 84 mm) - circle(d: 79.4 mm) }
+  tyre = extrude(tyre_plan, 5.4 mm, both: true)
+  soft = fillet(edges(tyre.top + tyre.bottom, tyre.side(outline.rim)), 0.8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

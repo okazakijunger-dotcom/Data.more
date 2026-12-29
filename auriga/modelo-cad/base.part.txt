@@ -1,0 +1,25 @@
+partdown 3
+part "Base oval: chão da estepe" {
+  material "PLA"
+  color "#8b6a42"
+  made by print(walls: 3, infill: 10)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  param long = 250 mm in 240..280 mm "Comprimento"
+  param wide = 190 mm in 185..210 mm "Largura"
+  sketch oval_plan on xy { oval = ellipse(long, wide) }
+  slab = extrude(oval_plan, 10 mm)
+  soft = fillet(edges(slab.top), 2.5 mm)
+  // Encaixe da escora e da lança de brinquedo
+  prop_hole = hole(slab.top, at: [-66.37 mm, -20.2 mm], d: 7 mm, depth: 6.3 mm)
+  toy_hole = hole(slab.top, at: [-42 mm, -66 mm], d: 5 mm, depth: 4.8 mm)
+  color slab.top "#b7a05c"
+  // Pegadas rasas que prendem as botas
+  prints = cut(import: "botas.part", origin: [8 mm, 58 mm, -8.5 mm], gap: 0.15 mm)
+  frame figure = place(origin: [-8 mm, -58 mm, 8.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame chariot = place(origin: [65 mm, 15 mm, 10.05 mm], z: [0, 0, 1], x: [0.258819, -0.965926, 0])
+  frame prop = place(origin: [-66.37 mm, -20.2 mm, 10 mm], z: [0, 0, 1], x: [0.258819, -0.965926, 0])
+  frame toy_bow = place(origin: [57 mm, -78 mm, 10.1 mm], z: [0.05, 0.2, 1], x: [0.2, -1, 0.19])
+  frame ground = place(origin: [0, 0, 10 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

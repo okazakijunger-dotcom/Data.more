@@ -1,0 +1,15 @@
+partdown 3
+part "Torque (celtas, La Tène, c. 450–50 a.C.)" {
+  material "PLA"
+  color "#d6a52c"
+  made by print(walls: 3, infill: 15, layer: 0.12 mm, multicolor: true, piece: "auriga")
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // Colar rígido aberto na frente, com duas esferas nas pontas
+  ring = sculpt([
+    limb([[3.6 mm, -9.63 mm, 101.84 mm], [7.17 mm, -6.85 mm, 102.34 mm], [9.26 mm, -2.6 mm, 103.1 mm], [9.42 mm, 2.22 mm, 103.96 mm], [7.63 mm, 6.63 mm, 104.75 mm], [4.26 mm, 9.7 mm, 105.3 mm], [0, 10.8 mm, 105.5 mm], [-4.26 mm, 9.7 mm, 105.3 mm], [-7.63 mm, 6.63 mm, 104.75 mm], [-9.42 mm, 2.22 mm, 103.96 mm], [-9.26 mm, -2.6 mm, 103.1 mm], [-7.17 mm, -6.85 mm, 102.34 mm], [-3.6 mm, -9.63 mm, 101.84 mm]], d: 2.9 mm),
+    ball([3.42 mm, -9.93 mm, 101.84 mm], d: 4.8 mm, blend: 0.6 mm),
+    ball([-3.42 mm, -9.93 mm, 101.84 mm], d: 4.8 mm, blend: 0.6 mm)
+  ], blend: 1 mm, detail: 0.3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

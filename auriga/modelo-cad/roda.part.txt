@@ -1,0 +1,17 @@
+partdown 3
+part "Biga: roda raiada (Sintashta, c. 2000 a.C.)" {
+  material "PLA"
+  color "#bd8547"
+  made by print(walls: 4, infill: 40, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  param spokes: count = 10 in 8..12 "Raios"
+  sketch hub_half on xz { half = polygon([[0, -10 mm], [4.8 mm, -10 mm], [6.6 mm, -4 mm], [6.6 mm, 4 mm], [4.8 mm, 10 mm], [0, 10 mm]]) }
+  hub = revolve(hub_half, axis: y)
+  spoke = tube(along: [[4 mm, 0, 0], [37 mm, 0, 0]], d: 3.4 mm)
+  more_spokes = spin(spoke, count: spokes, about: z)
+  sketch rim_plan on xy { outline = circle(d: 79 mm) - circle(d: 70 mm) }
+  rim = extrude(rim_plan, 5 mm, both: true)
+  bore = hole(hub.near([0, 0, 10 mm]), at: [0, 0], d: 6.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

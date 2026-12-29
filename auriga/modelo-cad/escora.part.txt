@@ -1,0 +1,13 @@
+partdown 3
+part "Escora do modelo (apoio da lança do carro, sem cavalos)" {
+  material "PLA"
+  color "#7a5a38"
+  made by print(walls: 4, infill: 40, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  sketch post_plan on xy(-6 mm) { post = circle(d: 6.5 mm) }
+  post = extrude(post_plan, 98 mm)
+  sketch fork_plan on xz { fork = rect(13 mm, 14 mm, center: [0, 93.5 mm], corner: 2.5 mm) - slot(from: [0, 97 mm], to: [0, 110 mm], width: 6 mm) }
+  fork = extrude(fork_plan, 9 mm, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

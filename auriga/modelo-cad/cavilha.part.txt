@@ -1,0 +1,13 @@
+partdown 3
+part "Biga: ponteira do eixo (Sintashta, c. 2000 a.C.)" {
+  material "PLA"
+  color "#8a5a2f"
+  made by print(walls: 4, infill: 40, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  sketch cap_plan on xy { outline = circle(d: 10 mm) }
+  cap = extrude(cap_plan, 6 mm)
+  soft = fillet(edges(cap.top), 2 mm)
+  bore = hole(cap.bottom, at: [0, 0], d: 6.3 mm, depth: 3.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
